@@ -288,6 +288,10 @@ Welcome to the **Microsphere Spring** wiki! This documentation is auto-generated
 
 ### microsphere-spring-test
 
+**`io.microsphere.spring.test`**
+
+- 🏷️ [SpringLoggingTest](io-microsphere-spring-test-SpringLoggingTest) - Annotation - Since 1.0.0
+
 **`io.microsphere.spring.test.context.annotation`**
 
 - 📦 [AnnotatedTypeMetadataTestFactory](io-microsphere-spring-test-context-annotation-AnnotatedTypeMetadataTestFactory) - Class - Since 1.0.0

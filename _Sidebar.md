@@ -180,6 +180,7 @@
 - [EnableEmbeddedDatabases](io-microsphere-spring-test-jdbc-embedded-EnableEmbeddedDatabases)
 - [MockServletWebRequest](io-microsphere-spring-test-web-context-request-MockServletWebRequest)
 - [ServletTestUtils](io-microsphere-spring-test-util-ServletTestUtils)
+- [SpringLoggingTest](io-microsphere-spring-test-SpringLoggingTest)
 - [SpringTestUtils](io-microsphere-spring-test-util-SpringTestUtils)
 - [SpringTestWebUtils](io-microsphere-spring-test-util-SpringTestWebUtils)
 - [TestConditionContext](io-microsphere-spring-test-context-annotation-TestConditionContext)
