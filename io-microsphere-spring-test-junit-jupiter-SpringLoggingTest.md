@@ -1,8 +1,8 @@
 # SpringLoggingTest
 
-**Type:** `Annotation` | **Module:** `microsphere-spring-test` | **Package:** `io.microsphere.spring.test` | **Since:** `1.0.0`
+**Type:** `Annotation` | **Module:** `microsphere-spring-test` | **Package:** `io.microsphere.spring.test.junit.jupiter` | **Since:** `1.0.0`
 
-> **Source:** [`microsphere-spring-test/src/main/java/io/microsphere/spring/test/SpringLoggingTest.java`](https://github.com/microsphere-projects/microsphere-spring/blob/main/microsphere-spring-test/src/main/java/io/microsphere/spring/test/SpringLoggingTest.java)
+> **Source:** [`microsphere-spring-test/src/main/java/io/microsphere/spring/test/junit/jupiter/SpringLoggingTest.java`](https://github.com/microsphere-projects/microsphere-spring/blob/main/microsphere-spring-test/src/main/java/io/microsphere/spring/test/junit/jupiter/SpringLoggingTest.java)
 
 ## Overview
 
@@ -50,7 +50,7 @@ Add the following dependency to your `pom.xml`:
 ### Import
 
 ```java
-import io.microsphere.spring.test.SpringLoggingTest;
+import io.microsphere.spring.test.junit.jupiter.SpringLoggingTest;
 ```
 
 ## See Also

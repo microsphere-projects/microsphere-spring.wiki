@@ -288,10 +288,6 @@ Welcome to the **Microsphere Spring** wiki! This documentation is auto-generated
 
 ### microsphere-spring-test
 
-**`io.microsphere.spring.test`**
-
-- 🏷️ [SpringLoggingTest](io-microsphere-spring-test-SpringLoggingTest) - Annotation - Since 1.0.0
-
 **`io.microsphere.spring.test.context.annotation`**
 
 - 📦 [AnnotatedTypeMetadataTestFactory](io-microsphere-spring-test-context-annotation-AnnotatedTypeMetadataTestFactory) - Class - Since 1.0.0
@@ -308,6 +304,10 @@ Welcome to the **Microsphere Spring** wiki! This documentation is auto-generated
 - 🔢 [EmbeddedDatabaseType](io-microsphere-spring-test-jdbc-embedded-EmbeddedDatabaseType) - Enum - Since 1.0.0
 - 🏷️ [EnableEmbeddedDatabase](io-microsphere-spring-test-jdbc-embedded-EnableEmbeddedDatabase) - Annotation - Since 1.0.0
 - 🏷️ [EnableEmbeddedDatabases](io-microsphere-spring-test-jdbc-embedded-EnableEmbeddedDatabases) - Annotation - Since 1.0.0
+
+**`io.microsphere.spring.test.junit.jupiter`**
+
+- 🏷️ [SpringLoggingTest](io-microsphere-spring-test-junit-jupiter-SpringLoggingTest) - Annotation - Since 1.0.0
 
 **`io.microsphere.spring.test.tomcat.embedded`**
 
