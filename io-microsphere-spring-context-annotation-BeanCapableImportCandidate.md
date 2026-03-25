@@ -50,7 +50,7 @@ public abstract class BeanCapableImportCandidate implements BeanClassLoaderAware
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.6-SNAPSHOT`
+- **Current Project Version:** `0.2.7-SNAPSHOT`
 
 ## Version Compatibility
 
