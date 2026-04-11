@@ -19,7 +19,7 @@ public class PropertySourcesP6LoadableOptionsAdapter implements P6LoadableOption
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.8`
+- **Current Project Version:** `0.2.10-SNAPSHOT`
 
 ## Version Compatibility
 
