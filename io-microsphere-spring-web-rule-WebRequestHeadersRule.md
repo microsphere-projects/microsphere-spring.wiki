@@ -29,7 +29,7 @@ public class WebRequestHeadersRule extends AbstractWebRequestRule<WebRequestHead
 ## Version Information
 
 - **Introduced in:** `1.0.066`
-- **Current Project Version:** `0.2.12-SNAPSHOT`
+- **Current Project Version:** `0.2.15-SNAPSHOT`
 
 ## Version Compatibility
 

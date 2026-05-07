@@ -26,8 +26,8 @@ public @interface EnableTTLCaching
 
 ## Version Information
 
-- **Introduced in:** `0.2.12-SNAPSHOT` (current)
-- **Current Project Version:** `0.2.12-SNAPSHOT`
+- **Introduced in:** `0.2.15-SNAPSHOT` (current)
+- **Current Project Version:** `0.2.15-SNAPSHOT`
 
 ## Version Compatibility
 

@@ -19,7 +19,7 @@ class ImportOptionalSelector extends BeanCapableImportCandidate implements Impor
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.12-SNAPSHOT`
+- **Current Project Version:** `0.2.15-SNAPSHOT`
 
 ## Version Compatibility
 
