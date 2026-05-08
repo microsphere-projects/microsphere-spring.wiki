@@ -139,13 +139,16 @@ Welcome to the **Microsphere Spring** wiki! This documentation is auto-generated
 **`io.microsphere.spring.context.annotation`**
 
 - 📦 [AnnotatedBeanDefinitionRegistryUtils](io-microsphere-spring-context-annotation-AnnotatedBeanDefinitionRegistryUtils) - Class - Since 1.0.0
+- 📦 [AutoRegistrationBeanRegistrar](io-microsphere-spring-context-annotation-AutoRegistrationBeanRegistrar) - Class - Since 1.0.0
 - 📦 [BeanCapableImportCandidate](io-microsphere-spring-context-annotation-BeanCapableImportCandidate) - Class - Since 1.0.0
+- 🏷️ [EnableAutoRegistrationBean](io-microsphere-spring-context-annotation-EnableAutoRegistrationBean) - Annotation - Since 1.0.0
 - 📦 [ExposingClassPathBeanDefinitionScanner](io-microsphere-spring-context-annotation-ExposingClassPathBeanDefinitionScanner) - Class - Since 1.0.0
 - 🏷️ [ImportOptional](io-microsphere-spring-context-annotation-ImportOptional) - Annotation - Since 1.0.0
 - 📦 [ImportOptionalSelector](io-microsphere-spring-context-annotation-ImportOptionalSelector) - Class - Since 1.0.0
 
 **`io.microsphere.spring.context.config`**
 
+- 🔌 [AutoRegistrationBean](io-microsphere-spring-context-config-AutoRegistrationBean) - Interface - Since 1.0.0
 - 🔌 [ConfigurationBeanBinder](io-microsphere-spring-context-config-ConfigurationBeanBinder) - Interface - Since 1.0.0
 - 🔌 [ConfigurationBeanCustomizer](io-microsphere-spring-context-config-ConfigurationBeanCustomizer) - Interface - Since 1.0.0
 - 📦 [DefaultConfigurationBeanBinder](io-microsphere-spring-context-config-DefaultConfigurationBeanBinder) - Class - Since 1.0.0

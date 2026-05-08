@@ -149,6 +149,7 @@ import io.microsphere.spring.context.annotation.BeanCapableImportCandidate;
 | `setResourceLoader` | Sets the `ResourceLoader` for this bean. This is the last callback in the |
 | `getClassLoader` | Get the `ClassLoader` instance |
 | `getBeanFactory` | The `ConfigurableListableBeanFactory` instance |
+| `getApplicationContext` | The `ConfigurableApplicationContext` instance |
 | `getEnvironment` | The `ConfigurableEnvironment` instance |
 | `getResourceLoader` | The `ResourceLoader` instance |
 
@@ -219,6 +220,14 @@ public final ConfigurableListableBeanFactory getBeanFactory()
 ```
 
 The `ConfigurableListableBeanFactory` instance
+
+#### `getApplicationContext`
+
+```java
+public final ConfigurableApplicationContext getApplicationContext()
+```
+
+The `ConfigurableApplicationContext` instance
 
 ## See Also
 
