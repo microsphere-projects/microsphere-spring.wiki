@@ -143,10 +143,11 @@ import io.microsphere.spring.context.annotation.BeanCapableImportCandidate;
 
 | Method | Description |
 |--------|-------------|
-| `setBeanClassLoader` | Sets the `ClassLoader` used by the bean. This method also asserts that the |
+| `setBeanClassLoader` | Indicates that no class to import |
 | `setBeanFactory` | Sets the `BeanFactory` that created this bean, stored as a |
 | `setEnvironment` | Sets the `Environment` in which this bean operates, stored as a |
 | `setResourceLoader` | Sets the `ResourceLoader` for this bean. This is the last callback in the |
+| `setApplicationContext` |  |
 | `getClassLoader` | Get the `ClassLoader` instance |
 | `getBeanFactory` | The `ConfigurableListableBeanFactory` instance |
 | `getApplicationContext` | The `ConfigurableApplicationContext` instance |
@@ -161,6 +162,23 @@ import io.microsphere.spring.context.annotation.BeanCapableImportCandidate;
 public final void setBeanClassLoader(ClassLoader classLoader)
 ```
 
+Indicates that no class to import
+/
+public static final String[] NO_CLASS_TO_IMPORT = EMPTY_STRING_ARRAY;
+
+protected final Logger logger = getLogger(this.getClass());
+
+protected ClassLoader classLoader;
+
+protected ConfigurableListableBeanFactory beanFactory;
+
+protected ConfigurableApplicationContext applicationContext;
+
+protected ConfigurableEnvironment environment;
+
+protected ResourceLoader resourceLoader;
+
+/**
 Sets the `ClassLoader` used by the bean. This method also asserts that the
 subclass properly implements `ImportSelector` or `ImportBeanDefinitionRegistrar`.
 
