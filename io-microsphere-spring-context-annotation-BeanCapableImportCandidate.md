@@ -24,13 +24,12 @@ the interface `ImportSelector` or `ImportBeanDefinitionRegistrar`, and can't ove
     - `#setBeanFactory(BeanFactory)`
     - `#setEnvironment(Environment)`
     - `#setResourceLoader(ResourceLoader)`
+    - `#setApplicationContext(ApplicationContext)`
 
 
 ### Example Usage
 
 <pre>`public class MyImportRegistrar extends BeanCapableImportCandidate implements ImportBeanDefinitionRegistrar {
-
-    private final Logger logger = getLogger(this.getClass());
 
     public void registerBeanDefinitions(AnnotationMetadata importingClassMetadata, BeanDefinitionRegistry registry) {
         logger.info("Registering beans from custom registrar");
@@ -66,8 +65,6 @@ This component is tested and compatible with the following Java versions:
 
 ```java
 public class MyImportRegistrar extends BeanCapableImportCandidate implements ImportBeanDefinitionRegistrar {
-
-    private final Logger logger = getLogger(this.getClass());
 
     public void registerBeanDefinitions(AnnotationMetadata importingClassMetadata, BeanDefinitionRegistry registry) {
         logger.info("Registering beans from custom registrar");

@@ -11,7 +11,7 @@ The Loader class for `DefaultPropertiesPropertySource @DefaultPropertiesProperty
 ### Declaration
 
 ```java
-class DefaultPropertiesPropertySourceLoader extends BeanCapableImportCandidate implements ImportBeanDefinitionRegistrar
+class DefaultPropertiesPropertySourceLoader extends AnnotatedBeanCapableImportCandidate<DefaultPropertiesPropertySource>
 ```
 
 **Author:** Mercy

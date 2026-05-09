@@ -1,0 +1,80 @@
+# AnnotatedBeanCapableImportCandidate
+
+**Type:** `Class` | **Module:** `microsphere-spring-context` | **Package:** `io.microsphere.spring.context.annotation` | **Since:** `1.0.0`
+
+> **Source:** [`microsphere-spring-context/src/main/java/io/microsphere/spring/context/annotation/AnnotatedBeanCapableImportCandidate.java`](https://github.com/microsphere-projects/microsphere-spring/blob/main/microsphere-spring-context/src/main/java/io/microsphere/spring/context/annotation/AnnotatedBeanCapableImportCandidate.java)
+
+## Overview
+
+The extension of `BeanCapableImportCandidate` for Annotated `Configuration` class
+
+### Declaration
+
+```java
+public abstract class AnnotatedBeanCapableImportCandidate<A extends Annotation> extends BeanCapableImportCandidate
+```
+
+**Author:** Mercy
+
+## Version Information
+
+- **Introduced in:** `1.0.0`
+- **Current Project Version:** `0.2.15-SNAPSHOT`
+
+## Version Compatibility
+
+This component is tested and compatible with the following Java versions:
+
+| Java Version | Status |
+|:---:|:---:|
+| Java 17 | ✅ Compatible |
+| Java 21 | ✅ Compatible |
+| Java 25 | ✅ Compatible |
+
+## Usage
+
+### Maven Dependency
+
+Add the following dependency to your `pom.xml`:
+
+```xml
+<dependency>
+    <groupId>io.github.microsphere-projects</groupId>
+    <artifactId>microsphere-spring-context</artifactId>
+    <version>${microsphere-spring.version}</version>
+</dependency>
+```
+
+> **Tip:** Use the BOM (`microsphere-spring-dependencies`) for consistent version management. See the [Getting Started](https://github.com/microsphere-projects/microsphere-spring#getting-started) guide.
+
+### Import
+
+```java
+import io.microsphere.spring.context.annotation.AnnotatedBeanCapableImportCandidate;
+```
+
+## API Reference
+
+### Public Methods
+
+| Method | Description |
+|--------|-------------|
+| `getAnnotationType` | Get the `ResolvablePlaceholderAnnotationAttributes` |
+
+### Method Details
+
+#### `getAnnotationType`
+
+```java
+public Class<A> getAnnotationType()
+```
+
+Get the `ResolvablePlaceholderAnnotationAttributes`
+
+## See Also
+
+- `BeanCapableImportCandidate`
+
+---
+
+*This documentation was auto-generated from the source code of [microsphere-spring](https://github.com/microsphere-projects/microsphere-spring).*

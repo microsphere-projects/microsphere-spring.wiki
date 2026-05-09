@@ -5,6 +5,7 @@
 - [AbstractInjectionPointDependencyResolver](io-microsphere-spring-beans-factory-AbstractInjectionPointDependencyResolver)
 - [AbstractSmartLifecycle](io-microsphere-spring-context-lifecycle-AbstractSmartLifecycle)
 - [AbstractSpringResourceURLConnection](io-microsphere-spring-net-AbstractSpringResourceURLConnection)
+- [AnnotatedBeanCapableImportCandidate](io-microsphere-spring-context-annotation-AnnotatedBeanCapableImportCandidate)
 - [AnnotatedBeanDefinitionRegistryUtils](io-microsphere-spring-context-annotation-AnnotatedBeanDefinitionRegistryUtils)
 - [AnnotatedInjectionBeanPostProcessor](io-microsphere-spring-beans-factory-annotation-AnnotatedInjectionBeanPostProcessor)
 - [AnnotatedInjectionPointDependencyResolver](io-microsphere-spring-beans-factory-annotation-AnnotatedInjectionPointDependencyResolver)

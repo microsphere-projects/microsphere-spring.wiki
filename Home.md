@@ -138,6 +138,7 @@ Welcome to the **Microsphere Spring** wiki! This documentation is auto-generated
 
 **`io.microsphere.spring.context.annotation`**
 
+- 📦 [AnnotatedBeanCapableImportCandidate](io-microsphere-spring-context-annotation-AnnotatedBeanCapableImportCandidate) - Class - Since 1.0.0
 - 📦 [AnnotatedBeanDefinitionRegistryUtils](io-microsphere-spring-context-annotation-AnnotatedBeanDefinitionRegistryUtils) - Class - Since 1.0.0
 - 📦 [AutoRegistrationBeanRegistrar](io-microsphere-spring-context-annotation-AutoRegistrationBeanRegistrar) - Class - Since 1.0.0
 - 📦 [BeanCapableImportCandidate](io-microsphere-spring-context-annotation-BeanCapableImportCandidate) - Class - Since 1.0.0

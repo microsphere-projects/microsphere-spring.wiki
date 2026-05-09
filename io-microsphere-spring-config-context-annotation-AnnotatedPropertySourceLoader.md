@@ -24,7 +24,7 @@ public class MyPropertySourceLoader extends AnnotatedPropertySourceLoader {
 ### Declaration
 
 ```java
-public abstract class AnnotatedPropertySourceLoader<A extends Annotation> extends BeanCapableImportCandidate
+public abstract class AnnotatedPropertySourceLoader<A extends Annotation> extends AnnotatedBeanCapableImportCandidate<A>
 ```
 
 **Author:** Mercy

@@ -11,7 +11,7 @@
 ### Declaration
 
 ```java
-class AutoRegistrationBeanRegistrar extends BeanCapableImportCandidate implements ImportBeanDefinitionRegistrar
+class AutoRegistrationBeanRegistrar extends AnnotatedBeanCapableImportCandidate<EnableAutoRegistrationBean>
 ```
 
 **Author:** Mercy
