@@ -60,6 +60,7 @@ import io.microsphere.spring.test.web.WebTestUtils;
 | Method | Description |
 |--------|-------------|
 | `mockServerWebExchange` |  |
+| `getValue` | Get the emitted value from `Mono` |
 
 ---
 
