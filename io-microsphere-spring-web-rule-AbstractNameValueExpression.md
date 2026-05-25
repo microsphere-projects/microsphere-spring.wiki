@@ -21,7 +21,7 @@ public abstract class AbstractNameValueExpression<T> implements NameValueExpress
 ## Version Information
 
 - **Introduced in:** `Spring Framework 3.1`
-- **Current Project Version:** `0.2.16-SNAPSHOT`
+- **Current Project Version:** `0.2.17-SNAPSHOT`
 
 ## Version Compatibility
 
