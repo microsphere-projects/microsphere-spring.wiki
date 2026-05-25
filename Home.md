@@ -383,14 +383,6 @@ Welcome to the **Microsphere Spring** wiki! This documentation is auto-generated
 - 📦 [WebEndpointMappingsReadyEvent](io-microsphere-spring-web-event-WebEndpointMappingsReadyEvent) - Class - Since 1.0.0
 - 📦 [WebEventPublisher](io-microsphere-spring-web-event-WebEventPublisher) - Class - Since 1.0.0
 
-**`io.microsphere.spring.web.idempotent`**
-
-- 📦 [DefaultIdempotentService](io-microsphere-spring-web-idempotent-DefaultIdempotentService) - Class - Since 1.0.0
-- 🏷️ [Idempotent](io-microsphere-spring-web-idempotent-Idempotent) - Annotation - Since 1.0.0
-- 📦 [IdempotentAttributes](io-microsphere-spring-web-idempotent-IdempotentAttributes) - Class - Since 1.0.0
-- 📦 [IdempotentException](io-microsphere-spring-web-idempotent-IdempotentException) - Class - Since 1.0.0
-- 🔌 [IdempotentService](io-microsphere-spring-web-idempotent-IdempotentService) - Interface - Since 1.0.0
-
 **`io.microsphere.spring.web.metadata`**
 
 - 📦 [AbstractWebEndpointMappingFactory](io-microsphere-spring-web-metadata-AbstractWebEndpointMappingFactory) - Class - Since 1.0.0
@@ -558,10 +550,6 @@ Welcome to the **Microsphere Spring** wiki! This documentation is auto-generated
 **`io.microsphere.spring.webmvc.handler`**
 
 - 📦 [ReversedProxyHandlerMapping](io-microsphere-spring-webmvc-handler-ReversedProxyHandlerMapping) - Class - Since 1.0.0
-
-**`io.microsphere.spring.webmvc.idempotent`**
-
-- 📦 [IdempotentAnnotatedMethodHandlerInterceptor](io-microsphere-spring-webmvc-idempotent-IdempotentAnnotatedMethodHandlerInterceptor) - Class - Since 1.0.0
 
 **`io.microsphere.spring.webmvc.interceptor`**
 
