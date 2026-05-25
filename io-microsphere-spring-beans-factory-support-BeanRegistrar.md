@@ -223,25 +223,26 @@ if (hasAlias) {
 }
 ```
 
-#### `registerSpringFactoriesBeans`
-
-```java
-int count = registerSpringFactoriesBeans(beanFactory, MyFactory.class);
-System.out.println(count + " beans were successfully registered.");
-```
-
-#### `registerSpringFactoriesBeans`
-
-```java
-int count = registerSpringFactoriesBeans(registry, MyFactory.class);
-System.out.println(count + " beans were successfully registered.");
-```
-
-```java
-String beanName = decapitalize(getShortName("io.example.MyServiceImpl")); // returns "myServiceImpl"
-```
-
 #### `registerFactoryBean`
+
+```java
+// Assuming beanFactory is an instance of ConfigurableApplicationContext or similar
+Map<Class, String> registeredBeans = registerSpringFactoriesBeans(beanFactory, MyFactory.class);
+registeredBeans.forEach((clazz, name) -> {
+    System.out.println("Registered bean: " + name + " of type: " + clazz.getName());
+});
+```
+
+```java
+Map<Class, String> registeredBeans = registerSpringFactoriesBeans(registry, MyFactory.class);
+registeredBeans.forEach((clazz, name) -> {
+    System.out.println("Registered bean: " + name + " of type: " + clazz.getName());
+});
+```
+
+```java
+String beanName = BeanUtils.generateBeanName("io.example.MyServiceImpl"); // returns "myServiceImpl"
+```
 
 ```java
 MyService myServiceInstance = new MyServiceImpl();
@@ -320,9 +321,7 @@ import io.microsphere.spring.beans.factory.support.BeanRegistrar;
 | `registerBeanDefinition` | Registers a bean definition with the specified name into the given registry. |
 | `registerSingleton` | Registers a singleton bean with the specified name into the given registry. |
 | `hasAlias` | Checks whether the specified alias is associated with the given bean name in the registry. |
-| `registerSpringFactoriesBeans` | Registers beans from the specified factory classes using Spring's `SpringFactoriesLoader`. |
-| `registerSpringFactoriesBeans` | Registers beans into the Spring `BeanDefinitionRegistry` by loading their implementation class names from |
-| `registerFactoryBean` | Registers a `org.springframework.beans.factory.FactoryBean` with the specified name into the given registry. |
+| `registerFactoryBean` | Registers beans into the Spring `BeanFactory` by loading their implementation class names from |
 | `registerFactoryBean` | Registers a `org.springframework.beans.factory.FactoryBean` with the specified name into the given registry. |
 | `registerBean` | Registers a bean instance with the specified name into the given registry. |
 | `registerBean` | Registers a bean instance with the specified name and primary status into the given registry. |
@@ -578,94 +577,30 @@ if (hasAlias) {
 }
 }</pre>
 
-#### `registerSpringFactoriesBeans`
-
-```java
-public static int registerSpringFactoriesBeans(BeanFactory beanFactory, Class<?>... factoryClasses)
-```
-
-Registers beans from the specified factory classes using Spring's `SpringFactoriesLoader`.
-
-
-
-This method loads the fully qualified implementation class names from the classpath resources located in
-`META-INF/spring.factories` for each given factory interface or abstract class. It then registers each
-implementation class as a bean in the provided `BeanFactory`.
-
-
-### How It Works
-
-  - For each given factory class, it loads the list of implementation class names using
-      `SpringFactoriesLoader#loadFactoryNames(Class, ClassLoader)`.
-  - Each implementation class is resolved and registered as a Spring bean with a generated name derived from
-      its short class name (starting with a lowercase letter).
-  - If a bean with the same name already exists and overriding is disabled, it logs a warning but skips registration.
-
-
-### Example Usage
-<pre>`int count = registerSpringFactoriesBeans(beanFactory, MyFactory.class);
-System.out.println(count + " beans were successfully registered.");
-`</pre>
-
-
-
-**Note:** This method delegates to the overloaded version that accepts a
-`BeanDefinitionRegistry` by converting the given `BeanFactory` into one via
-`BeanFactoryUtils#asBeanDefinitionRegistry(Object)`.
-
-#### `registerSpringFactoriesBeans`
-
-```java
-public static int registerSpringFactoriesBeans(BeanDefinitionRegistry registry, Class<?>... factoryClasses)
-```
-
-Registers beans into the Spring `BeanDefinitionRegistry` by loading their implementation class names from
-the classpath resource file `META-INF/spring.factories`. This method iterates through each provided factory class,
-loads its corresponding implementation classes, and registers them as Spring beans with automatically generated bean names.
-
-
-
-If a bean with the same name already exists in the registry and overriding is not explicitly allowed, it will not be registered again,
-and a warning message will be logged.
-
-### Bean Registration Logic
-
-  - For each given factory class, this method uses
-      `SpringFactoriesLoader#loadFactoryNames(Class, ClassLoader)` to load fully qualified implementation class names.
-  - Each implementation class is resolved using its class loader and registered under a bean name derived from its short class name,
-      with the first letter decapitalized (e.g., `MyService` becomes `myService`).
-  - `#registerInfrastructureBean(BeanDefinitionRegistry, String, Class)` is used to register the bean definition. If registration
-      succeeds, the successful registration counter increments; otherwise, a warning is logged.
-
-
-### Example Usage
-<pre>`int count = registerSpringFactoriesBeans(registry, MyFactory.class);
-System.out.println(count + " beans were successfully registered.");
-`</pre>
-
-#### Generated Bean Name Example
-Given an implementation class named `io.example.MyServiceImpl`, the generated bean name would be:
-<pre>`String beanName = decapitalize(getShortName("io.example.MyServiceImpl")); // returns "myServiceImpl"
-`</pre>
-
 #### `registerFactoryBean`
 
 ```java
 public static void registerFactoryBean(BeanDefinitionRegistry registry, String beanName, Object bean)
 ```
 
-Registers a `org.springframework.beans.factory.FactoryBean` with the specified name into the given registry.
+Registers beans into the Spring `BeanFactory` by loading their implementation class names from
+the classpath resource file `META-INF/spring.factories`. This method delegates to
+`#registerSpringFactoriesBeans(BeanDefinitionRegistry, Class...)` after converting the
+`BeanFactory` to a `BeanDefinitionRegistry`.
 
 
 
-This method wraps the provided bean instance inside a `DelegatingFactoryBean` and registers it as a bean definition.
-If logging at TRACE level is enabled, a trace log message will be generated upon successful registration.
-
+If the provided `BeanFactory` does not implement `BeanDefinitionRegistry`, this method
+will attempt to unwrap it or return an empty map depending on the implementation of
+`io.microsphere.spring.beans.factory.BeanFactoryUtils#asBeanDefinitionRegistry(Object)`.
 
 ### Example Usage
-<pre>`MyService myServiceInstance = new MyServiceImpl();
-BeanRegistrar.registerFactoryBean(registry, "myServiceFactory", myServiceInstance);
-`</pre>
+<pre>`// Assuming beanFactory is an instance of ConfigurableApplicationContext or similar
+Map registeredBeans = registerSpringFactoriesBeans(beanFactory, MyFactory.class);
+registeredBeans.forEach((clazz, name) -> {
+    System.out.println("Registered bean: " + name + " of type: " + clazz.getName());
+`);
+}</pre>
 
 #### `registerFactoryBean`
 
