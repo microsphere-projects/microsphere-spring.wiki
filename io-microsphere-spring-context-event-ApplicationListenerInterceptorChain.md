@@ -1,6 +1,6 @@
 # ApplicationListenerInterceptorChain
 
-**Type:** `Interface` | **Module:** `microsphere-spring-context` | **Package:** `io.microsphere.spring.context.event`
+**Type:** `Interface` | **Module:** `microsphere-spring-context` | **Package:** `io.microsphere.spring.context.event` | **Since:** `1.0.0`
 
 > **Source:** [`microsphere-spring-context/src/main/java/io/microsphere/spring/context/event/ApplicationListenerInterceptorChain.java`](https://github.com/microsphere-projects/microsphere-spring/blob/main/microsphere-spring-context/src/main/java/io/microsphere/spring/context/event/ApplicationListenerInterceptorChain.java)
 
@@ -47,10 +47,12 @@ ensures the chain continues execution.
 public interface ApplicationListenerInterceptorChain
 ```
 
+**Author:** Mercy
+
 ## Version Information
 
-- **Introduced in:** `0.2.18-SNAPSHOT` (current)
-- **Current Project Version:** `0.2.18-SNAPSHOT`
+- **Introduced in:** `1.0.0`
+- **Current Project Version:** `0.2.19-SNAPSHOT`
 
 ## Version Compatibility
 

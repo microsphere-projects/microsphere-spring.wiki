@@ -15,10 +15,12 @@ The class to resolve a singleton instance of `ConversionService` that may be ret
 public class ConversionServiceResolver
 ```
 
+**Author:** Mercy
+
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.18-SNAPSHOT`
+- **Current Project Version:** `0.2.19-SNAPSHOT`
 
 ## Version Compatibility
 

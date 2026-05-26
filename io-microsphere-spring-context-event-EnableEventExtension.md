@@ -22,7 +22,7 @@ public @interface EnableEventExtension
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.18-SNAPSHOT`
+- **Current Project Version:** `0.2.19-SNAPSHOT`
 
 ## Version Compatibility
 

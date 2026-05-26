@@ -1,6 +1,6 @@
 # EnableTTLCaching
 
-**Type:** `Annotation` | **Module:** `microsphere-spring-context` | **Package:** `io.microsphere.spring.cache.annotation`
+**Type:** `Annotation` | **Module:** `microsphere-spring-context` | **Package:** `io.microsphere.spring.cache.annotation` | **Since:** `1.0.0`
 
 > **Source:** [`microsphere-spring-context/src/main/java/io/microsphere/spring/cache/annotation/EnableTTLCaching.java`](https://github.com/microsphere-projects/microsphere-spring/blob/main/microsphere-spring-context/src/main/java/io/microsphere/spring/cache/annotation/EnableTTLCaching.java)
 
@@ -24,10 +24,12 @@ for which cache entries should remain valid, helping manage cache expiration mor
 public @interface EnableTTLCaching
 ```
 
+**Author:** Mercy
+
 ## Version Information
 
-- **Introduced in:** `0.2.18-SNAPSHOT` (current)
-- **Current Project Version:** `0.2.18-SNAPSHOT`
+- **Introduced in:** `1.0.0`
+- **Current Project Version:** `0.2.19-SNAPSHOT`
 
 ## Version Compatibility
 

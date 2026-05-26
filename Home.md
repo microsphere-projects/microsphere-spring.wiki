@@ -4,7 +4,7 @@ Welcome to the **Microsphere Spring** wiki! This documentation is auto-generated
 
 ## Project Information
 
-- **Current Version:** `0.2.18-SNAPSHOT`
+- **Current Version:** `0.2.19-SNAPSHOT`
 - **Java Compatibility:** Java 17, Java 21, Java 25
 - **License:** Apache License 2.0
 - **Repository:** [microsphere-projects/microsphere-spring](https://github.com/microsphere-projects/microsphere-spring)
@@ -75,7 +75,7 @@ Welcome to the **Microsphere Spring** wiki! This documentation is auto-generated
 
 **`io.microsphere.spring.cache.annotation`**
 
-- 🏷️ [EnableTTLCaching](io-microsphere-spring-cache-annotation-EnableTTLCaching) - Annotation
+- 🏷️ [EnableTTLCaching](io-microsphere-spring-cache-annotation-EnableTTLCaching) - Annotation - Since 1.0.0
 - 🏷️ [TTLCachePut](io-microsphere-spring-cache-annotation-TTLCachePut) - Annotation - Since 1.0.0
 - 🏷️ [TTLCacheable](io-microsphere-spring-cache-annotation-TTLCacheable) - Annotation - Since 1.0.0
 - 📦 [TTLCachingConfiguration](io-microsphere-spring-cache-annotation-TTLCachingConfiguration) - Class - Since 1.0.0
@@ -159,7 +159,7 @@ Welcome to the **Microsphere Spring** wiki! This documentation is auto-generated
 - 🔌 [ApplicationEventInterceptor](io-microsphere-spring-context-event-ApplicationEventInterceptor) - Interface - Since 1.0.0
 - 🔌 [ApplicationEventInterceptorChain](io-microsphere-spring-context-event-ApplicationEventInterceptorChain) - Interface - Since 1.0.0
 - 🔌 [ApplicationListenerInterceptor](io-microsphere-spring-context-event-ApplicationListenerInterceptor) - Interface - Since 1.0.0
-- 🔌 [ApplicationListenerInterceptorChain](io-microsphere-spring-context-event-ApplicationListenerInterceptorChain) - Interface
+- 🔌 [ApplicationListenerInterceptorChain](io-microsphere-spring-context-event-ApplicationListenerInterceptorChain) - Interface - Since 1.0.0
 - 🔌 [BeanFactoryListener](io-microsphere-spring-context-event-BeanFactoryListener) - Interface - Since 1.0.0
 - 🔌 [BeanFactoryListenerAdapter](io-microsphere-spring-context-event-BeanFactoryListenerAdapter) - Interface - Since 1.0.0
 - 📦 [BeanFactoryListeners](io-microsphere-spring-context-event-BeanFactoryListeners) - Class - Since 1.0.0
