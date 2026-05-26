@@ -31,7 +31,7 @@ public interface GenericApplicationListenerAdapter extends GenericApplicationLis
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.17-SNAPSHOT`
+- **Current Project Version:** `0.2.18-SNAPSHOT`
 
 ## Version Compatibility
 

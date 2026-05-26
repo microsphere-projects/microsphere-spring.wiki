@@ -40,7 +40,7 @@ public class GenericMediaTypeExpression implements MediaTypeExpression, Comparab
 ## Version Information
 
 - **Introduced in:** `3.1`
-- **Current Project Version:** `0.2.17-SNAPSHOT`
+- **Current Project Version:** `0.2.18-SNAPSHOT`
 
 ## Version Compatibility
 
