@@ -15,6 +15,7 @@ Welcome to the **Microsphere Spring** wiki! This documentation is auto-generated
 
 **`io.microsphere.spring.beans`**
 
+- 🔢 [BeanSource](io-microsphere-spring-beans-BeanSource) - Enum - Since 1.0.0
 - 📦 [BeanUtils](io-microsphere-spring-beans-BeanUtils) - Class - Since 1.0.0
 - 📦 [PropertyValuesUtils](io-microsphere-spring-beans-PropertyValuesUtils) - Class - Since 1.0.0
 

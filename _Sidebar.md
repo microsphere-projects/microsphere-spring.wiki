@@ -34,6 +34,7 @@
 - [BeanMethodInjectionPointDependencyResolver](io-microsphere-spring-beans-factory-BeanMethodInjectionPointDependencyResolver)
 - [BeanPropertyChangedEvent](io-microsphere-spring-context-event-BeanPropertyChangedEvent)
 - [BeanRegistrar](io-microsphere-spring-beans-factory-support-BeanRegistrar)
+- [BeanSource](io-microsphere-spring-beans-BeanSource)
 - [BeanTimeStatistics](io-microsphere-spring-context-event-BeanTimeStatistics)
 - [BeanUtils](io-microsphere-spring-beans-BeanUtils)
 - [CollectingConfigurationPropertyListener](io-microsphere-spring-config-CollectingConfigurationPropertyListener)
