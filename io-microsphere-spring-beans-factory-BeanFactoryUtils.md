@@ -244,6 +244,33 @@ if (!postProcessors.isEmpty()) {
 }
 ```
 
+#### `getBeanClassLoader`
+
+```java
+BeanFactory beanFactory = ...; // Obtain or inject the bean factory
+
+ClassLoader classLoader = BeanFactoryUtils.getBeanClassLoader(beanFactory);
+
+if (classLoader != null) {
+    // Use the class loader for dynamic class loading or resource access
+    Class<?> clazz = classLoader.loadClass("com.example.MyClass");
+} else {
+    // Handle case where class loader is not available
+    System.out.println("Bean class loader is not available.");
+}
+```
+
+#### `nullSafeBeanClassLoader`
+
+```java
+BeanFactory beanFactory = ...; // Obtain or inject the bean factory
+
+ClassLoader classLoader = BeanFactoryUtils.nullSafeBeanClassLoader(beanFactory);
+
+// Use the class loader safely without null checks
+Class<?> clazz = classLoader.loadClass("com.example.MyClass");
+```
+
 ## Usage
 
 ### Maven Dependency
@@ -287,6 +314,7 @@ import io.microsphere.spring.beans.factory.BeanFactoryUtils;
 | `getResolvableDependencyTypes` | Retrieves the set of resolvable dependency types that have been registered with the given `DefaultListableBeanFactory`. |
 | `getBeanPostProcessors` | Retrieves all instances of `BeanPostProcessor` from the given `BeanFactory`. |
 | `getBeanClassLoader` | Retrieves the bean class loader from the given `BeanFactory`. |
+| `nullSafeBeanClassLoader` | Retrieves the bean class loader from the given `BeanFactory` in a null-safe manner. |
 
 ### Method Details
 
@@ -695,6 +723,55 @@ public static ClassLoader getBeanClassLoader(@Nullable BeanFactory beanFactory)
 ```
 
 Retrieves the bean class loader from the given `BeanFactory`.
+
+
+
+
+This method attempts to extract the `ClassLoader` used for loading bean classes.
+If the provided bean factory implements `ConfigurableBeanFactory`, its configured
+bean class loader is returned. Otherwise, this method returns `null`.
+
+
+### Example Usage
+<pre>`BeanFactory beanFactory = ...; // Obtain or inject the bean factory
+
+ClassLoader classLoader = BeanFactoryUtils.getBeanClassLoader(beanFactory);
+
+if (classLoader != null) {
+    // Use the class loader for dynamic class loading or resource access
+    Class clazz = classLoader.loadClass("com.example.MyClass");
+` else {
+    // Handle case where class loader is not available
+    System.out.println("Bean class loader is not available.");
+}
+}</pre>
+
+#### `nullSafeBeanClassLoader`
+
+```java
+public static ClassLoader nullSafeBeanClassLoader(@Nullable BeanFactory beanFactory)
+```
+
+Retrieves the bean class loader from the given `BeanFactory` in a null-safe manner.
+
+
+
+
+This method attempts to extract the `ClassLoader` used for loading bean classes.
+If the provided bean factory implements `ConfigurableBeanFactory`, its configured
+bean class loader is returned. If the bean factory is `null` or does not provide
+a class loader, this method returns a safe default class loader (typically the context
+class loader of the current thread).
+
+
+### Example Usage
+<pre>`BeanFactory beanFactory = ...; // Obtain or inject the bean factory
+
+ClassLoader classLoader = BeanFactoryUtils.nullSafeBeanClassLoader(beanFactory);
+
+// Use the class loader safely without null checks
+Class clazz = classLoader.loadClass("com.example.MyClass");
+`</pre>
 
 ---
 

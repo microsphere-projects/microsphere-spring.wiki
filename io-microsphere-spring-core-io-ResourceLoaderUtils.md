@@ -63,6 +63,8 @@ import io.microsphere.spring.core.io.ResourceLoaderUtils;
 | `getResourceLoader` | Get the instance of `ResourceLoader` associating the specified ClassLoader |
 | `getResourcePatternResolver` | Get the instance of `ResourcePatternResolver` associating `ClassLoaderUtils#getDefaultClassLoader() the default Class... |
 | `getResourcePatternResolver` | Get the instance of `ResourcePatternResolver` from the specified `ResourceLoader` |
+| `getClassLoader` | Get the `ClassLoader` from the specified `ResourceLoader`. |
+| `nullSafeClassLoader` | Get the null-safe `ClassLoader` from the specified `ResourceLoader`. |
 
 ### Method Details
 
@@ -97,6 +99,33 @@ public static ResourcePatternResolver getResourcePatternResolver(@Nullable Resou
 ```
 
 Get the instance of `ResourcePatternResolver` from the specified `ResourceLoader`
+
+#### `getClassLoader`
+
+```java
+public static ClassLoader getClassLoader(@Nullable ResourceLoader resourceLoader)
+```
+
+Get the `ClassLoader` from the specified `ResourceLoader`.
+
+
+
+If the `resourceLoader` is `null`, returns `null`.
+Otherwise, retrieves the `ClassLoader` via `ResourceLoader#getClassLoader()`.
+
+#### `nullSafeClassLoader`
+
+```java
+public static ClassLoader nullSafeClassLoader(@Nullable ResourceLoader resourceLoader)
+```
+
+Get the null-safe `ClassLoader` from the specified `ResourceLoader`.
+
+
+
+If the `resourceLoader` is `null`, or its associated `ClassLoader` is `null`,
+returns the default `ClassLoader` via `ClassLoaderUtils#getDefaultClassLoader()`.
+Otherwise, returns the `ClassLoader` associated with the `resourceLoader`.
 
 ## See Also
 
