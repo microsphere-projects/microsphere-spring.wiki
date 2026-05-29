@@ -53,6 +53,14 @@ Add the following dependency to your `pom.xml`:
 import io.microsphere.spring.web.rule.WebRequestHeaderExpression;
 ```
 
+## API Reference
+
+### Public Methods
+
+| Method | Description |
+|--------|-------------|
+| `parseExpressions` |  |
+
 ## See Also
 
 - `NameValueExpression`
