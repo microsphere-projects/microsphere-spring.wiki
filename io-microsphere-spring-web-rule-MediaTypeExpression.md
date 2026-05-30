@@ -21,7 +21,7 @@ public interface MediaTypeExpression
 ## Version Information
 
 - **Introduced in:** `3.1`
-- **Current Project Version:** `0.2.19-SNAPSHOT`
+- **Current Project Version:** `0.2.20-SNAPSHOT`
 
 ## Version Compatibility
 
