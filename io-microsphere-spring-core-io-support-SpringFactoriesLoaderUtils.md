@@ -73,7 +73,7 @@ import io.microsphere.spring.core.io.support.SpringFactoriesLoaderUtils;
 #### `loadFactoryClasses`
 
 ```java
-public static <T> List<Class<T>> loadFactoryClasses(Class<T> factoryType)
+public static <T> Set<Class<T>> loadFactoryClasses(Class<T> factoryType)
 ```
 
 Load the fully qualified classes of factory implementations of the
@@ -86,7 +86,7 @@ for the given factory type, duplicates will be ignored.
 #### `loadFactoryClasses`
 
 ```java
-public static <T> List<Class<T>> loadFactoryClasses(Class<?> factoryType, @Nullable ClassLoader classLoader)
+public static <T> Set<Class<T>> loadFactoryClasses(Class<?> factoryType, @Nullable ClassLoader classLoader)
 ```
 
 Load the fully qualified classes of factory implementations of the
