@@ -294,7 +294,7 @@ Build a generic instance of `AbstractBeanDefinition` with the given bean type an
 #### `resolveBeanType`
 
 ```java
-public static Class<?> resolveBeanType(RootBeanDefinition beanDefinition)
+public static Class<?> resolveBeanType(BeanDefinition beanDefinition)
 ```
 
 Resolves the bean type from the given `RootBeanDefinition` using the default class loader.
@@ -312,7 +312,7 @@ Class beanType = resolveBeanType(beanDefinition);
 #### `resolveBeanType`
 
 ```java
-public static Class<?> resolveBeanType(RootBeanDefinition beanDefinition, @Nullable ClassLoader classLoader)
+public static Class<?> resolveBeanType(BeanDefinition beanDefinition, @Nullable ClassLoader classLoader)
 ```
 
 Resolves the bean type from the given `RootBeanDefinition` using the specified class loader.

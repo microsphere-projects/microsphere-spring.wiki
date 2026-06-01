@@ -63,6 +63,7 @@ Welcome to the **Microsphere Spring** wiki! This documentation is auto-generated
 - 📦 [CompositeAutowireCandidateResolvingListener](io-microsphere-spring-beans-factory-support-CompositeAutowireCandidateResolvingListener) - Class - Since 1.0.0
 - 🔌 [ConfigurationBeanAliasGenerator](io-microsphere-spring-beans-factory-support-ConfigurationBeanAliasGenerator) - Interface - Since 1.0.0
 - 📦 [DefaultConfigurationBeanAliasGenerator](io-microsphere-spring-beans-factory-support-DefaultConfigurationBeanAliasGenerator) - Class - Since 1.0.0
+- 📦 [GenericBeanNameGenerator](io-microsphere-spring-beans-factory-support-GenericBeanNameGenerator) - Class - Since 1.0.0
 - 📦 [HyphenAliasGenerator](io-microsphere-spring-beans-factory-support-HyphenAliasGenerator) - Class - Since 1.0.0
 - 📦 [JoinAliasGenerator](io-microsphere-spring-beans-factory-support-JoinAliasGenerator) - Class - Since 1.0.0
 - 📦 [ListenableAutowireCandidateResolver](io-microsphere-spring-beans-factory-support-ListenableAutowireCandidateResolver) - Class - Since 1.0.0

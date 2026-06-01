@@ -81,6 +81,7 @@
 - [FilterMode](io-microsphere-spring-util-FilterMode)
 - [GenericAnnotationAttributes](io-microsphere-spring-core-annotation-GenericAnnotationAttributes)
 - [GenericApplicationListenerAdapter](io-microsphere-spring-context-event-GenericApplicationListenerAdapter)
+- [GenericBeanNameGenerator](io-microsphere-spring-beans-factory-support-GenericBeanNameGenerator)
 - [GenericBeanPostProcessorAdapter](io-microsphere-spring-beans-factory-config-GenericBeanPostProcessorAdapter)
 - [HyphenAliasGenerator](io-microsphere-spring-beans-factory-support-HyphenAliasGenerator)
 - [ImmutableMapPropertySource](io-microsphere-spring-config-env-ImmutableMapPropertySource)
