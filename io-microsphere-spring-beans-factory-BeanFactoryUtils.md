@@ -271,6 +271,40 @@ ClassLoader classLoader = BeanFactoryUtils.nullSafeBeanClassLoader(beanFactory);
 Class<?> clazz = classLoader.loadClass("com.example.MyClass");
 ```
 
+#### `getBeanTypes`
+
+```java
+ListableBeanFactory beanFactory = ...; // Obtain or inject the bean factory
+Class<MyService> serviceType = MyService.class;
+
+Set<Class<MyService>> serviceTypes = BeanFactoryUtils.getBeanTypes(beanFactory, serviceType);
+
+if (!serviceTypes.isEmpty()) {
+    for (Class<MyService> type : serviceTypes) {
+        System.out.println("Found bean type: " + type.getName());
+    }
+} else {
+    System.out.println("No beans of type MyService found.");
+}
+```
+
+#### `getBeanTypes`
+
+```java
+ListableBeanFactory beanFactory = ...; // Obtain or inject the bean factory
+Class<MyService> serviceType = MyService.class;
+
+Set<Class<MyService>> serviceTypes = BeanFactoryUtils.getBeanTypes(beanFactory, serviceType, true, false);
+
+if (!serviceTypes.isEmpty()) {
+    for (Class<MyService> type : serviceTypes) {
+        System.out.println("Found bean type: " + type.getName());
+    }
+} else {
+    System.out.println("No beans of type MyService found.");
+}
+```
+
 ## Usage
 
 ### Maven Dependency
@@ -315,6 +349,8 @@ import io.microsphere.spring.beans.factory.BeanFactoryUtils;
 | `getBeanPostProcessors` | Retrieves all instances of `BeanPostProcessor` from the given `BeanFactory`. |
 | `getBeanClassLoader` | Retrieves the bean class loader from the given `BeanFactory`. |
 | `nullSafeBeanClassLoader` | Retrieves the bean class loader from the given `BeanFactory` in a null-safe manner. |
+| `getBeanTypes` | Retrieves the set of bean types that match the specified type from the given `ListableBeanFactory`. |
+| `getBeanTypes` | Retrieves the set of bean types that match the specified type from the given `ListableBeanFactory`. |
 
 ### Method Details
 
@@ -772,6 +808,69 @@ ClassLoader classLoader = BeanFactoryUtils.nullSafeBeanClassLoader(beanFactory);
 // Use the class loader safely without null checks
 Class clazz = classLoader.loadClass("com.example.MyClass");
 `</pre>
+
+#### `getBeanTypes`
+
+```java
+public static <T> Set<Class<T>> getBeanTypes(ListableBeanFactory beanFactory, Class<T> beanType)
+```
+
+Retrieves the set of bean types that match the specified type from the given `ListableBeanFactory`.
+
+
+
+
+This method scans the bean factory for beans of the specified type and returns their actual runtime classes.
+By default, it includes non-singleton beans and allows eager initialization of FactoryBeans during the search.
+The returned set is unmodifiable and immutable.
+
+
+### Example Usage
+<pre>`ListableBeanFactory beanFactory = ...; // Obtain or inject the bean factory
+Class serviceType = MyService.class;
+
+Set> serviceTypes = BeanFactoryUtils.getBeanTypes(beanFactory, serviceType);
+
+if (!serviceTypes.isEmpty()) {
+    for (Class type : serviceTypes) {
+        System.out.println("Found bean type: " + type.getName());
+    `
+} else {
+    System.out.println("No beans of type MyService found.");
+}
+}</pre>
+
+#### `getBeanTypes`
+
+```java
+public static <T> Set<Class<T>> getBeanTypes(ListableBeanFactory beanFactory, Class<T> beanType,
+                                                 boolean includeNonSingletons, boolean allowEagerInit)
+```
+
+Retrieves the set of bean types that match the specified type from the given `ListableBeanFactory`.
+
+
+
+
+This method scans the bean factory for beans of the specified type and returns their actual runtime classes.
+It allows control over whether to include non-singleton beans and whether to allow eager initialization
+of FactoryBeans during the search. The returned set is unmodifiable and immutable.
+
+
+### Example Usage
+<pre>`ListableBeanFactory beanFactory = ...; // Obtain or inject the bean factory
+Class serviceType = MyService.class;
+
+Set> serviceTypes = BeanFactoryUtils.getBeanTypes(beanFactory, serviceType, true, false);
+
+if (!serviceTypes.isEmpty()) {
+    for (Class type : serviceTypes) {
+        System.out.println("Found bean type: " + type.getName());
+    `
+} else {
+    System.out.println("No beans of type MyService found.");
+}
+}</pre>
 
 ---
 
