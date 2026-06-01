@@ -19,7 +19,7 @@ public class TTLCacheResolver extends OnceApplicationContextEventListener<Contex
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.20-SNAPSHOT`
+- **Current Project Version:** `0.2.21-SNAPSHOT`
 
 ## Version Compatibility
 
