@@ -305,6 +305,38 @@ if (!serviceTypes.isEmpty()) {
 }
 ```
 
+#### `getBeanClass`
+
+```java
+ConfigurableListableBeanFactory beanFactory = ...; // Obtain or inject the bean factory
+String beanName = "myBean";
+
+Class<?> beanClass = BeanFactoryUtils.getBeanClass(beanFactory, beanName);
+
+if (beanClass != null) {
+    System.out.println("Bean class: " + beanClass.getName());
+} else {
+    System.out.println("Could not determine bean class for: " + beanName);
+}
+```
+
+#### `getBeanDefinition`
+
+```java
+ConfigurableListableBeanFactory beanFactory = ...; // Obtain or inject the bean factory
+String beanName = "myBean";
+
+BeanDefinition beanDefinition = BeanFactoryUtils.getBeanDefinition(beanFactory, beanName);
+
+if (beanDefinition != null) {
+    // Inspect or modify the bean definition
+    System.out.println("Bean class: " + beanDefinition.getBeanClassName());
+} else {
+    // Handle case where bean definition is not found
+    System.out.println("No bean definition found for name: " + beanName);
+}
+```
+
 ## Usage
 
 ### Maven Dependency
@@ -351,6 +383,8 @@ import io.microsphere.spring.beans.factory.BeanFactoryUtils;
 | `nullSafeBeanClassLoader` | Retrieves the bean class loader from the given `BeanFactory` in a null-safe manner. |
 | `getBeanTypes` | Retrieves the set of bean types that match the specified type from the given `ListableBeanFactory`. |
 | `getBeanTypes` | Retrieves the set of bean types that match the specified type from the given `ListableBeanFactory`. |
+| `getBeanClass` | Retrieves the actual `Class` of the bean with the specified name from the given `ConfigurableListableBeanFactory`. |
+| `getBeanDefinition` | Retrieves the `BeanDefinition` for the specified bean name from the given `ConfigurableListableBeanFactory`. |
 
 ### Method Details
 
@@ -869,6 +903,66 @@ if (!serviceTypes.isEmpty()) {
     `
 } else {
     System.out.println("No beans of type MyService found.");
+}
+}</pre>
+
+#### `getBeanClass`
+
+```java
+public static Class<?> getBeanClass(ConfigurableListableBeanFactory beanFactory, String beanName)
+```
+
+Retrieves the actual `Class` of the bean with the specified name from the given `ConfigurableListableBeanFactory`.
+
+
+
+
+This method first attempts to retrieve the `BeanDefinition` for the specified bean name. If a bean definition
+is found, it resolves the bean type from the definition. If no bean definition is available (e.g., for manually
+registered singletons), it retrieves the singleton instance and determines its class. If the singleton instance
+is also not found, this method returns `null`.
+
+
+### Example Usage
+<pre>`ConfigurableListableBeanFactory beanFactory = ...; // Obtain or inject the bean factory
+String beanName = "myBean";
+
+Class beanClass = BeanFactoryUtils.getBeanClass(beanFactory, beanName);
+
+if (beanClass != null) {
+    System.out.println("Bean class: " + beanClass.getName());
+` else {
+    System.out.println("Could not determine bean class for: " + beanName);
+}
+}</pre>
+
+#### `getBeanDefinition`
+
+```java
+public static BeanDefinition getBeanDefinition(ConfigurableListableBeanFactory beanFactory, String beanName)
+```
+
+Retrieves the `BeanDefinition` for the specified bean name from the given `ConfigurableListableBeanFactory`.
+
+
+
+
+This method checks if the bean factory contains a bean definition for the provided name. If it does,
+the corresponding `BeanDefinition` is returned. Otherwise, this method returns `null`.
+
+
+### Example Usage
+<pre>`ConfigurableListableBeanFactory beanFactory = ...; // Obtain or inject the bean factory
+String beanName = "myBean";
+
+BeanDefinition beanDefinition = BeanFactoryUtils.getBeanDefinition(beanFactory, beanName);
+
+if (beanDefinition != null) {
+    // Inspect or modify the bean definition
+    System.out.println("Bean class: " + beanDefinition.getBeanClassName());
+` else {
+    // Handle case where bean definition is not found
+    System.out.println("No bean definition found for name: " + beanName);
 }
 }</pre>
 
