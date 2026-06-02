@@ -53,6 +53,16 @@ Add the following dependency to your `pom.xml`:
 import io.microsphere.spring.beans.BeanSource;
 ```
 
+## API Reference
+
+### Public Methods
+
+| Method | Description |
+|--------|-------------|
+| `getBeanTypes` |  |
+| `getBeanTypes` |  |
+| `getBeanTypes` |  |
+
 ## See Also
 
 - `BeanFactory`
