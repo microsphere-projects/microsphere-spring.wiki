@@ -240,6 +240,35 @@ if (registered) {
 #### `registerBeanDefinition`
 
 ```java
+// Register as a primary bean
+boolean registered = registerBeanDefinition(registry, MyService.class, true);
+
+if (registered) {
+    System.out.println("Primary bean registered successfully.");
+} else {
+    System.out.println("Bean was already registered.");
+}
+```
+
+#### `registerBeanDefinition`
+
+```java
+// Register as a primary bean with auto-generated name
+boolean registered = registerBeanDefinition(registry, null, MyService.class, true);
+
+// Register as a non-primary bean with explicit name
+boolean registered = registerBeanDefinition(registry, "mySecondaryService", MyService.class, false);
+
+if (registered) {
+    System.out.println("Bean registered successfully with primary flag.");
+} else {
+    System.out.println("Bean was already registered.");
+}
+```
+
+#### `registerBeanDefinition`
+
+```java
 // Register with auto-generated name
 BeanDefinition beanDefinition = genericBeanDefinition(MyService.class);
 boolean registered = registerBeanDefinition(registry, null, beanDefinition);
@@ -387,6 +416,8 @@ import io.microsphere.spring.beans.factory.support.BeanRegistrar;
 | `registerBeanDefinition` | Registers a `BeanDefinition` for the specified bean type with a specific role. |
 | `registerBeanDefinition` | Registers a `BeanDefinition` for the specified bean type with custom configuration via a builder consumer. |
 | `registerBeanDefinition` | Registers a `BeanDefinition` for the specified bean type with custom configuration via a builder consumer. |
+| `registerBeanDefinition` | Registers a `BeanDefinition` for the specified bean type with the primary flag. |
+| `registerBeanDefinition` | Registers a `BeanDefinition` for the specified bean type with the primary flag and an optional name. |
 | `registerBeanDefinition` | Registers a `BeanDefinition` with an optional name into the given registry. |
 | `registerBeanDefinition` | Registers a `BeanDefinition` with an optional name and overriding control into the given registry. |
 | `registerSingleton` | Registers a singleton bean with the specified name into the given registry. |
@@ -635,6 +666,64 @@ boolean registered = registerBeanDefinition(registry, "myCustomBean", MyBean.cla
 
 if (registered) {
     System.out.println("Bean registered successfully with custom configuration.");
+` else {
+    System.out.println("Bean was already registered.");
+}
+}</pre>
+
+#### `registerBeanDefinition`
+
+```java
+public static boolean registerBeanDefinition(BeanDefinitionRegistry registry, Class<?> beanType, boolean primary)
+```
+
+Registers a `BeanDefinition` for the specified bean type with the primary flag.
+
+
+
+This method creates a generic bean definition for the provided bean type and sets its primary status.
+A unique bean name will be generated automatically based on the bean type. The bean definition is then
+registered in the given registry. If the bean is successfully registered, it returns `true`;
+otherwise, it returns `false`.
+
+
+### Example Usage
+<pre>`// Register as a primary bean
+boolean registered = registerBeanDefinition(registry, MyService.class, true);
+
+if (registered) {
+    System.out.println("Primary bean registered successfully.");
+` else {
+    System.out.println("Bean was already registered.");
+}
+}</pre>
+
+#### `registerBeanDefinition`
+
+```java
+public static boolean registerBeanDefinition(BeanDefinitionRegistry registry, @Nullable String beanName,
+                                                 Class<?> beanType, boolean primary)
+```
+
+Registers a `BeanDefinition` for the specified bean type with the primary flag and an optional name.
+
+
+
+This method creates a generic bean definition for the provided bean type and sets its primary status.
+If a bean name is provided, it will be used; otherwise, a unique bean name will be generated automatically
+based on the bean type. The bean definition is then registered in the given registry. If the bean is
+successfully registered, it returns `true`; otherwise, it returns `false`.
+
+
+### Example Usage
+<pre>`// Register as a primary bean with auto-generated name
+boolean registered = registerBeanDefinition(registry, null, MyService.class, true);
+
+// Register as a non-primary bean with explicit name
+boolean registered = registerBeanDefinition(registry, "mySecondaryService", MyService.class, false);
+
+if (registered) {
+    System.out.println("Bean registered successfully with primary flag.");
 ` else {
     System.out.println("Bean was already registered.");
 }
