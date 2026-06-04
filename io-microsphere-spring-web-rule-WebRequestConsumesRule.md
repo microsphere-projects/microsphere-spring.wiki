@@ -28,7 +28,7 @@ public class WebRequestConsumesRule extends AbstractWebRequestRule<ConsumeMediaT
 ## Version Information
 
 - **Introduced in:** `1.0.066`
-- **Current Project Version:** `0.2.21-SNAPSHOT`
+- **Current Project Version:** `0.2.22-SNAPSHOT`
 
 ## Version Compatibility
 
