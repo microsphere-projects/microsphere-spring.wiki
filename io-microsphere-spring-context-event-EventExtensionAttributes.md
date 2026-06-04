@@ -61,6 +61,7 @@ import io.microsphere.spring.context.event.EventExtensionAttributes;
 |--------|-------------|
 | `isIntercepted` |  |
 | `getExecutorForListener` |  |
+| `getSources` |  |
 
 ## See Also
 
