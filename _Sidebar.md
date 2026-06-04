@@ -213,6 +213,7 @@
 - [AbstractNameValueExpression](io-microsphere-spring-web-rule-AbstractNameValueExpression)
 - [AbstractWebEndpointMappingFactory](io-microsphere-spring-web-metadata-AbstractWebEndpointMappingFactory)
 - [AbstractWebRequestRule](io-microsphere-spring-web-rule-AbstractWebRequestRule)
+- [CompositeWebEndpointMappingRegistry](io-microsphere-spring-web-metadata-CompositeWebEndpointMappingRegistry)
 - [CompositeWebRequestRule](io-microsphere-spring-web-rule-CompositeWebRequestRule)
 - [ConsumeMediaTypeExpression](io-microsphere-spring-web-rule-ConsumeMediaTypeExpression)
 - [DelegatingHandlerMethodAdvice](io-microsphere-spring-web-method-support-DelegatingHandlerMethodAdvice)

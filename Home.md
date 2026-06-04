@@ -388,6 +388,7 @@ Welcome to the **Microsphere Spring** wiki! This documentation is auto-generated
 **`io.microsphere.spring.web.metadata`**
 
 - 📦 [AbstractWebEndpointMappingFactory](io-microsphere-spring-web-metadata-AbstractWebEndpointMappingFactory) - Class - Since 1.0.0
+- 📦 [CompositeWebEndpointMappingRegistry](io-microsphere-spring-web-metadata-CompositeWebEndpointMappingRegistry) - Class - Since 1.0.0
 - 📦 [FilterRegistrationWebEndpointMappingFactory](io-microsphere-spring-web-metadata-FilterRegistrationWebEndpointMappingFactory) - Class - Since 1.0.0
 - 📦 [FilteringWebEndpointMappingRegistry](io-microsphere-spring-web-metadata-FilteringWebEndpointMappingRegistry) - Class - Since 1.0.0
 - 📦 [HandlerMetadata](io-microsphere-spring-web-metadata-HandlerMetadata) - Class - Since 1.0.0

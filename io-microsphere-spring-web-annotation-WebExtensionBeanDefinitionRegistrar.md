@@ -11,7 +11,7 @@
 ### Declaration
 
 ```java
-public class WebExtensionBeanDefinitionRegistrar implements ImportBeanDefinitionRegistrar
+public class WebExtensionBeanDefinitionRegistrar extends BeanCapableImportCandidate implements ImportBeanDefinitionRegistrar
 ```
 
 **Author:** Mercy

@@ -59,7 +59,6 @@ import io.microsphere.spring.web.metadata.SimpleWebEndpointMappingRegistry;
 
 | Method | Description |
 |--------|-------------|
-| `register` |  |
 | `getWebEndpointMappings` |  |
 
 ## See Also

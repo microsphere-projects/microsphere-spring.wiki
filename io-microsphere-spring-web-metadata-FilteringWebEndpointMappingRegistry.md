@@ -11,7 +11,7 @@ Abstract `WebEndpointMappingRegistry` with filtering
 ### Declaration
 
 ```java
-public abstract class FilteringWebEndpointMappingRegistry implements WebEndpointMappingRegistry
+public abstract class FilteringWebEndpointMappingRegistry implements WebEndpointMappingRegistry, BeanFactoryAware
 ```
 
 **Author:** Mercy
@@ -60,11 +60,13 @@ import io.microsphere.spring.web.metadata.FilteringWebEndpointMappingRegistry;
 | Method | Description |
 |--------|-------------|
 | `register` |  |
+| `register` |  |
 | `setFilterOperator` |  |
 | `setWebEndpointMappingFilters` |  |
 | `setWebEndpointMappingFilters` |  |
 | `getFilter` |  |
 | `getFilterOperator` |  |
+| `setBeanFactory` |  |
 
 ## See Also
 
