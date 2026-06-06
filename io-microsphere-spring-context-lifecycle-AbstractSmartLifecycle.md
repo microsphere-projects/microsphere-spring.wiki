@@ -37,7 +37,7 @@ public abstract class AbstractSmartLifecycle implements SmartLifecycle
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.22-SNAPSHOT`
+- **Current Project Version:** `0.2.23-SNAPSHOT`
 
 ## Version Compatibility
 
