@@ -19,7 +19,7 @@ public class TestServletContextListener implements ServletContextListener
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.23-SNAPSHOT`
+- **Current Project Version:** `0.2.24-SNAPSHOT`
 
 ## Version Compatibility
 
