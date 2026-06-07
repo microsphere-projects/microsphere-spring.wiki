@@ -139,6 +139,14 @@ List<MyService> myServices = getSortedBeans(beanFactory, MyService.class);
 List<MyService> myServices = getSortedBeans(beanFactory, MyService.class);
 ```
 
+#### `initializeBean`
+
+```java
+MyBean myBean = new MyBean();
+ApplicationContext context = ...; // Obtain or create an ApplicationContext
+BeanUtils.initializeBean(myBean, context);
+```
+
 #### `invokeBeanInterfaces`
 
 ```java
@@ -153,13 +161,6 @@ invokeBeanInterfaces(myBean, context);
 MyBean myBean = new MyBean();
 ConfigurableApplicationContext context = ...; // Obtain or create a ConfigurableApplicationContext
 BeanUtils.invokeBeanInterfaces(myBean, context);
-```
-
-#### `invokeInitializingBean`
-
-```java
-MyInitializingBean myBean = new MyInitializingBean();
-BeanUtils.invokeInitializingBean(myBean);
 ```
 
 ## Usage
@@ -207,9 +208,9 @@ import io.microsphere.spring.beans.BeanUtils;
 | `getBeanIfAvailable` | Retrieve the bean with the specified name and type from the given `BeanFactory` if it exists. |
 | `getSortedBeans` | Retrieve a list of beans of the specified type from the given `BeanFactory`, sorted based on their order. |
 | `getSortedBeans` | Retrieve all beans of the specified type from the given `ListableBeanFactory`, sorted based on their order. |
+| `initializeBean` | Initialize the given bean instance by invoking its standard Spring lifecycle interfaces. |
 | `invokeBeanInterfaces` | Invokes the standard Spring bean lifecycle interfaces in a specific order for the given bean and application context. |
 | `invokeBeanInterfaces` | Invokes the standard Spring bean lifecycle interfaces in a specific order for the given bean and application context. |
-| `invokeInitializingBean` | Invoke the `InitializingBean#afterPropertiesSet()` method if the given bean implements the interface. |
 
 ### Method Details
 
@@ -617,6 +618,34 @@ The list is then sorted using `AnnotationAwareOrderComparator` based on the bean
     - Returns an unmodifiable list of beans sorted by their order.
     - If no beans are found, returns an empty list.
 
+#### `initializeBean`
+
+```java
+public static void initializeBean(@Nullable Object bean, @Nullable ApplicationContext context)
+```
+
+Initialize the given bean instance by invoking its standard Spring lifecycle interfaces.
+
+
+
+This method triggers the invocation of various `Aware` interfaces and the
+`InitializingBean#afterPropertiesSet()` method if the bean implements them.
+It effectively simulates the initialization phase of a Spring bean within the provided
+`ApplicationContext`.
+
+
+### Example Usage
+<pre>`MyBean myBean = new MyBean();
+ApplicationContext context = ...; // Obtain or create an ApplicationContext
+BeanUtils.initializeBean(myBean, context);
+`</pre>
+
+### Behavior
+
+    - If the bean is `null`, no action is taken.
+    - If the context is `null`, only basic factory-aware interfaces might be invoked depending on implementation details, but typically context-aware interfaces are skipped.
+    - The method delegates to `#invokeBeanInterfaces(Object, ApplicationContext)` to perform the actual interface invocations.
+
 #### `invokeBeanInterfaces`
 
 ```java
@@ -691,28 +720,6 @@ BeanUtils.invokeBeanInterfaces(myBean, context);
     - `ApplicationStartupAware` (Spring Framework 5.3+)
     - `ApplicationContextAware`
     - `InitializingBean`
-
-#### `invokeInitializingBean`
-
-```java
-public static void invokeInitializingBean(@Nullable Object bean)
-```
-
-Invoke the `InitializingBean#afterPropertiesSet()` method if the given bean implements the interface.
-
-
-
-This method is typically used to trigger post-processing logic after all bean properties have been set.
-
-### Example Usage
-<pre>`MyInitializingBean myBean = new MyInitializingBean();
-BeanUtils.invokeInitializingBean(myBean);
-`</pre>
-
-### Behavior
-
-    - If the provided bean does not implement `InitializingBean`, this method has no effect.
-    - If an exception occurs during execution of `InitializingBean#afterPropertiesSet()`, it will be propagated.
 
 ---
 

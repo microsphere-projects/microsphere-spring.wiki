@@ -144,10 +144,13 @@ Welcome to the **Microsphere Spring** wiki! This documentation is auto-generated
 - 📦 [AnnotatedBeanDefinitionRegistryUtils](io-microsphere-spring-context-annotation-AnnotatedBeanDefinitionRegistryUtils) - Class - Since 1.0.0
 - 📦 [AutoRegistrationBeanRegistrar](io-microsphere-spring-context-annotation-AutoRegistrationBeanRegistrar) - Class - Since 1.0.0
 - 📦 [BeanCapableImportCandidate](io-microsphere-spring-context-annotation-BeanCapableImportCandidate) - Class - Since 1.0.0
+- 📦 [ConfigurationPropertyOverrideAnnotationAttributesStrategy](io-microsphere-spring-context-annotation-ConfigurationPropertyOverrideAnnotationAttributesStrategy) - Class - Since 1.0.0
 - 🏷️ [EnableAutoRegistrationBean](io-microsphere-spring-context-annotation-EnableAutoRegistrationBean) - Annotation - Since 1.0.0
 - 📦 [ExposingClassPathBeanDefinitionScanner](io-microsphere-spring-context-annotation-ExposingClassPathBeanDefinitionScanner) - Class - Since 1.0.0
 - 🏷️ [ImportOptional](io-microsphere-spring-context-annotation-ImportOptional) - Annotation - Since 1.0.0
 - 📦 [ImportOptionalSelector](io-microsphere-spring-context-annotation-ImportOptionalSelector) - Class - Since 1.0.0
+- 🏷️ [OverrideAnnotationAttributes](io-microsphere-spring-context-annotation-OverrideAnnotationAttributes) - Annotation - Since 1.0.0
+- 🔌 [OverrideAnnotationAttributesStrategy](io-microsphere-spring-context-annotation-OverrideAnnotationAttributesStrategy) - Interface - Since 1.0.0
 
 **`io.microsphere.spring.context.config`**
 
