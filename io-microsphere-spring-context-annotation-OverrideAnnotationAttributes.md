@@ -8,6 +8,17 @@
 
 The meta-annotation that indicates the attributes of the annotation should be overridden.
 
+
+
+The annotation must `Import @Import` an `ImportBeanDefinitionRegistrar` or `ImportSelector`
+implementation that must extend the abstract class `BeanCapableImportCandidate` or it subtype.
+
+
+
+### Example Usage
+<pre>{@code
+// Define a custom annotation with an override strategy
+
 ### Declaration
 
 ```java
@@ -30,6 +41,36 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// Define a custom annotation with an override strategy
+@OverrideAnnotationAttributes(strategy = MyCustomStrategy.class)
+@Import(MyImportRegistrar.class)
+public @interface MyCustomImport {
+    String value() default "";
+}
+
+// In your ImportSelector or ImportBeanDefinitionRegistrar implementation:
+public class MyImportRegistrar extends BeanCapableImportCandidate implements ImportBeanDefinitionRegistrar {
+    public void registerBeanDefinitions(AnnotationMetadata metadata, BeanDefinitionRegistry registry) {
+         // ...
+    }
+}
+
+// Define an override strategy
+public class MyCustomStrategy implements OverrideAnnotationAttributesStrategy {
+    @Override
+    public AnnotationAttributes override(AnnotationAttributes originalAttributes, Class<? extends Annotation> annotationType, AnnotationMetadata metadata) {
+        // Custom logic to modify attributes
+        return originalAttributes;
+    }
+}
+
+@MyCustomImport
+public class AppConfig { }
+```
 
 ## Usage
 
@@ -55,8 +96,10 @@ import io.microsphere.spring.context.annotation.OverrideAnnotationAttributes;
 
 ## See Also
 
+- `OverrideAnnotationAttributesStrategy`
+- `ConfigurationPropertyOverrideAnnotationAttributesStrategy`
+- `BeanCapableImportCandidate#getOverriddenAnnotationAttributes`
 - `Import`
-- `BeanCapableImportCandidate`
 
 ---
 

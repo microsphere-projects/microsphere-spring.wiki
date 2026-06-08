@@ -150,6 +150,7 @@ import io.microsphere.spring.context.annotation.BeanCapableImportCandidate;
 | `getApplicationContext` | The `ConfigurableApplicationContext` instance |
 | `getEnvironment` | The `ConfigurableEnvironment` instance |
 | `getResourceLoader` | The `ResourceLoader` instance |
+| `registerBeanDefinitions` |  |
 
 ### Method Details
 
@@ -246,6 +247,7 @@ The `ConfigurableApplicationContext` instance
 
 ## See Also
 
+- `OverrideAnnotationAttributes`
 - `AbstractAutowireCapableBeanFactory#populateBean(String, RootBeanDefinition, BeanWrapper)`
 - `AutowireCapableBeanFactory#initializeBean(Object, String)`
 - `ConfigurableBeanFactory#destroyBean(String, Object)`
