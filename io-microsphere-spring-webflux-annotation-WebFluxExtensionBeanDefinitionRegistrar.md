@@ -11,7 +11,7 @@ The `ImportBeanDefinitionRegistrar` class for `EnableWebFluxExtension Spring Web
 ### Declaration
 
 ```java
-class WebFluxExtensionBeanDefinitionRegistrar implements ImportBeanDefinitionRegistrar
+class WebFluxExtensionBeanDefinitionRegistrar extends AnnotatedBeanCapableImportCandidate<EnableWebFluxExtension>
 ```
 
 **Author:** Mercy
@@ -64,6 +64,8 @@ import io.microsphere.spring.webflux.annotation.WebFluxExtensionBeanDefinitionRe
 ## See Also
 
 - `EnableWebFluxExtension`
+- `OverrideAnnotationAttributes`
+- `AnnotatedBeanCapableImportCandidate`
 - `ImportBeanDefinitionRegistrar`
 
 ---
