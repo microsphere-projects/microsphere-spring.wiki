@@ -11,7 +11,7 @@ Event Management Registrar
 ### Declaration
 
 ```java
-class EventExtensionRegistrar implements ImportBeanDefinitionRegistrar, EnvironmentAware
+class EventExtensionRegistrar extends AnnotatedBeanCapableImportCandidate<EnableEventExtension> implements ImportBeanDefinitionRegistrar
 ```
 
 **Author:** Mercy
@@ -60,7 +60,6 @@ import io.microsphere.spring.context.event.EventExtensionRegistrar;
 | Method | Description |
 |--------|-------------|
 | `registerBeanDefinitions` |  |
-| `setEnvironment` |  |
 
 ## See Also
 
