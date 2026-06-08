@@ -62,6 +62,7 @@ import io.microsphere.spring.core.annotation.GenericAnnotationAttributes;
 | `annotationType` | Get The `Class class` of `Annotation`. |
 | `of` | Create an instance of `GenericAnnotationAttributes` from the specified `Annotation annotation` |
 | `of` | Create an instance of `GenericAnnotationAttributes` from the specified `AnnotationAttributes` |
+| `of` | Create an instance of `GenericAnnotationAttributes` from the specified `Map map` of attributes |
 | `ofSet` | Create a `Set set` of `GenericAnnotationAttributes` |
 
 ### Method Details
@@ -93,6 +94,16 @@ public static <A extends Annotation> GenericAnnotationAttributes<A> of(@Nonnull 
 ```
 
 Create an instance of `GenericAnnotationAttributes` from the specified `AnnotationAttributes`
+
+#### `of`
+
+```java
+public static <A extends Annotation> GenericAnnotationAttributes<A> of(@Nonnull Map<String, Object> attributes,
+                                                                           @Nonnull Class<A> annotationType)
+```
+
+Create an instance of `GenericAnnotationAttributes` from the specified `Map map` of attributes
+and the `Class class` of `Annotation annotation`.
 
 #### `ofSet`
 
