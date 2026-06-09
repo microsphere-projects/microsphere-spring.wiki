@@ -22,7 +22,7 @@ or `application.yml`). It maps annotation attributes to property keys using a co
                 `microsphere.spring.prefix.` (e.g., `microsphere.spring.prefix.org.springframework.context.annotation.PropertySource`)
             
             - Falling back to the default prefix:
-                `microsphere.spring.prefix..` (e.g., `microsphere.spring.prefix.PropertySource.`)
+                `microsphere.spring.@.` (e.g., `microsphere.spring.@PropertySource.`)
             
         
     
@@ -39,9 +39,9 @@ or `application.yml`). It maps annotation attributes to property keys using a co
 
 #### 1. Default Prefix Behavior
 Given an annotation `@PropertySource(name = "default", ignoreResourceNotFound = false)`:
-<pre>`// application.properties
-microsphere.spring.prefix.PropertySource.name=my-custom-source
-microsphere.spring.prefix.PropertySource.ignoreResourceNotFound=true
+<pre>`// config.properties
+microsphere.spring.@PropertySource.name=my-custom-source
+microsphere.spring.@PropertySource.ignoreResourceNotFound=true
 
 // Resulting AnnotationAttributes:
 // name = "my-custom-source"
@@ -50,7 +50,7 @@ microsphere.spring.prefix.PropertySource.ignoreResourceNotFound=true
 
 #### 2. Custom Prefix Behavior
 You can define a custom prefix for a specific annotation type:
-<pre>`// application.properties
+<pre>`// config.properties
 # Define a custom prefix for PropertySource annotation
 microsphere.spring.prefix.org.springframework.context.annotation.PropertySource=app.prop.source.
 
@@ -74,7 +74,7 @@ public class ConfigurationPropertyOverrideAnnotationAttributesStrategy implement
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.24-SNAPSHOT`
+- **Current Project Version:** `0.2.25-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -91,9 +91,9 @@ This component is tested and compatible with the following Java versions:
 ### Example 1
 
 ```java
-// application.properties
-microsphere.spring.prefix.PropertySource.name=my-custom-source
-microsphere.spring.prefix.PropertySource.ignoreResourceNotFound=true
+// config.properties
+microsphere.spring.@PropertySource.name=my-custom-source
+microsphere.spring.@PropertySource.ignoreResourceNotFound=true
 
 // Resulting AnnotationAttributes:
 // name = "my-custom-source"
@@ -103,7 +103,7 @@ microsphere.spring.prefix.PropertySource.ignoreResourceNotFound=true
 ### Example 2
 
 ```java
-// application.properties
+// config.properties
 # Define a custom prefix for PropertySource annotation
 microsphere.spring.prefix.org.springframework.context.annotation.PropertySource=app.prop.source.
 
@@ -201,14 +201,14 @@ Gets the default property name prefix for the given annotation type.
 
 
 
-The default prefix is constructed by concatenating the `io.microsphere.spring.constants.PropertyConstants#PREFIX_PROPERTY_NAME_PREFIX`
+The default prefix is constructed by concatenating the `io.microsphere.spring.constants.PropertyConstants#MICROSPHERE_SPRING_PROPERTY_NAME_PREFIX`
 with the simple name of the annotation class and a dot character.
 
 
 
 ### Example Usage
 <pre>`String defaultPropertyNamePrefix = getDefaultPropertyNamePrefix(PropertySource.class);
- // defaultPropertyNamePrefix == "microsphere.spring.prefix.PropertySource."
+ // defaultPropertyNamePrefix == "microsphere.spring.@PropertySource."
 `
 </pre>
 
