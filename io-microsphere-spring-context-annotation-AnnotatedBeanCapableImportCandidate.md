@@ -138,6 +138,7 @@ public class MyFeatureImportCandidate extends AnnotatedBeanCapableImportCandidat
 @Override
 protected void registerBeanDefinitions(AnnotationMetadata metadata,
                                        BeanDefinitionRegistry registry,
+                                       BeanNameGenerator importBeanNameGenerator,
                                        ResolvablePlaceholderAnnotationAttributes<EnableService> attributes) {
     String prefix = attributes.getString("prefix");
     if (StringUtils.hasText(prefix)) {
@@ -183,6 +184,7 @@ import io.microsphere.spring.context.annotation.AnnotatedBeanCapableImportCandid
 
 | Method | Description |
 |--------|-------------|
+| `registerBeanDefinitions` |  |
 | `registerBeanDefinitions` |  |
 | `getAnnotationType` | Selects the class names to be imported based on the annotation attributes. |
 | `getEnabledPropertyName` | Checks if the import candidate is enabled based on the environment properties. |
