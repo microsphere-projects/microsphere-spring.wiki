@@ -61,7 +61,7 @@ public abstract class BeanRegistrar
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.25-SNAPSHOT`
+- **Current Project Version:** `0.2.26-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -269,6 +269,19 @@ if (registered) {
 #### `registerBeanDefinition`
 
 ```java
+BeanDefinition beanDefinition = genericBeanDefinition(MyService.class);
+boolean registered = registerBeanDefinition(registry, beanDefinition);
+
+if (registered) {
+    System.out.println("Bean registered successfully with auto-generated name.");
+} else {
+    System.out.println("Bean was already registered.");
+}
+```
+
+#### `registerBeanDefinition`
+
+```java
 // Register with auto-generated name
 BeanDefinition beanDefinition = genericBeanDefinition(MyService.class);
 boolean registered = registerBeanDefinition(registry, null, beanDefinition);
@@ -418,6 +431,7 @@ import io.microsphere.spring.beans.factory.support.BeanRegistrar;
 | `registerBeanDefinition` | Registers a `BeanDefinition` for the specified bean type with custom configuration via a builder consumer. |
 | `registerBeanDefinition` | Registers a `BeanDefinition` for the specified bean type with the primary flag. |
 | `registerBeanDefinition` | Registers a `BeanDefinition` for the specified bean type with the primary flag and an optional name. |
+| `registerBeanDefinition` | Registers a `BeanDefinition` into the given registry. |
 | `registerBeanDefinition` | Registers a `BeanDefinition` with an optional name into the given registry. |
 | `registerBeanDefinition` | Registers a `BeanDefinition` with an optional name and overriding control into the given registry. |
 | `registerSingleton` | Registers a singleton bean with the specified name into the given registry. |
@@ -724,6 +738,33 @@ boolean registered = registerBeanDefinition(registry, "mySecondaryService", MySe
 
 if (registered) {
     System.out.println("Bean registered successfully with primary flag.");
+` else {
+    System.out.println("Bean was already registered.");
+}
+}</pre>
+
+#### `registerBeanDefinition`
+
+```java
+public static boolean registerBeanDefinition(BeanDefinitionRegistry registry, BeanDefinition beanDefinition)
+```
+
+Registers a `BeanDefinition` into the given registry.
+
+
+
+This method delegates to `#registerBeanDefinition(BeanDefinitionRegistry, String, BeanDefinition)`
+with a `null` bean name, causing a unique bean name to be generated automatically based on the
+provided bean definition. The registration process respects the default bean overriding settings of the registry.
+If the bean is successfully registered, it returns `true`; otherwise, it returns `false`.
+
+
+### Example Usage
+<pre>`BeanDefinition beanDefinition = genericBeanDefinition(MyService.class);
+boolean registered = registerBeanDefinition(registry, beanDefinition);
+
+if (registered) {
+    System.out.println("Bean registered successfully with auto-generated name.");
 ` else {
     System.out.println("Bean was already registered.");
 }
