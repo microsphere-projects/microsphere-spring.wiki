@@ -11,7 +11,7 @@
 ### Declaration
 
 ```java
-class EnableSpringConverterAdapterRegistrar implements ImportSelector, BeanFactoryAware
+class EnableSpringConverterAdapterRegistrar extends AnnotatedBeanCapableImportCandidate<EnableSpringConverterAdapter>
 ```
 
 **Author:** Mercy
@@ -52,15 +52,6 @@ Add the following dependency to your `pom.xml`:
 ```java
 import io.microsphere.spring.core.convert.annotation.EnableSpringConverterAdapterRegistrar;
 ```
-
-## API Reference
-
-### Public Methods
-
-| Method | Description |
-|--------|-------------|
-| `selectImports` |  |
-| `setBeanFactory` |  |
 
 ## See Also
 

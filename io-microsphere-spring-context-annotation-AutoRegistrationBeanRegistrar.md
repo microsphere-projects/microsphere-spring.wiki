@@ -6,7 +6,7 @@
 
 ## Overview
 
-`ImportSelector` class for `EnableAutoRegistrationBean`
+`AnnotatedBeanCapableImportCandidate` class for `EnableAutoRegistrationBean`
 
 ### Declaration
 

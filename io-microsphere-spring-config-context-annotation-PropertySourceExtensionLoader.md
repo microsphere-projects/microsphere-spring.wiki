@@ -6,7 +6,7 @@
 
 ## Overview
 
-Abstract `ImportSelector` class to load the `PropertySource PropertySource`
+Abstract class to load the `PropertySource PropertySource`
 when the `Configuration configuration` annotated the Enable annotation that meta-annotates `PropertySourceExtension @PropertySourceExtension`
 
 ### Declaration
@@ -80,7 +80,6 @@ Add the `PropertySource` into `PropertySources` via `EA`
 
 - `PropertySourceExtension`
 - `PropertySourceExtensionAttributes`
-- `ImportSelector`
 
 ---
 
