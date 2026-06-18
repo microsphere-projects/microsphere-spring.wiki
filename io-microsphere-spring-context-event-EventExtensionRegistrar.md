@@ -11,7 +11,7 @@ Event Management Registrar
 ### Declaration
 
 ```java
-class EventExtensionRegistrar extends AnnotatedBeanCapableImportCandidate<EnableEventExtension>
+class EventExtensionRegistrar extends AnnotatedBeanCapableImportBeanDefinitionRegistrar<EnableEventExtension>
 ```
 
 **Author:** Mercy
@@ -19,7 +19,7 @@ class EventExtensionRegistrar extends AnnotatedBeanCapableImportCandidate<Enable
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.26-SNAPSHOT`
+- **Current Project Version:** `0.2.27-SNAPSHOT`
 
 ## Version Compatibility
 

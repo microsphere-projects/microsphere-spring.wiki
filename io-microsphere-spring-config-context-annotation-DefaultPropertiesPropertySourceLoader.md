@@ -11,7 +11,7 @@ The Loader class for `DefaultPropertiesPropertySource @DefaultPropertiesProperty
 ### Declaration
 
 ```java
-class DefaultPropertiesPropertySourceLoader extends AnnotatedBeanCapableImportCandidate<DefaultPropertiesPropertySource>
+class DefaultPropertiesPropertySourceLoader extends AnnotatedBeanCapableImportSelector<DefaultPropertiesPropertySource>
 ```
 
 **Author:** Mercy
@@ -19,7 +19,7 @@ class DefaultPropertiesPropertySourceLoader extends AnnotatedBeanCapableImportCa
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.26-SNAPSHOT`
+- **Current Project Version:** `0.2.27-SNAPSHOT`
 
 ## Version Compatibility
 

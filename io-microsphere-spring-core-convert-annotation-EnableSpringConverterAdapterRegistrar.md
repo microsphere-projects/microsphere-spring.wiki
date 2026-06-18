@@ -11,7 +11,7 @@
 ### Declaration
 
 ```java
-class EnableSpringConverterAdapterRegistrar extends AnnotatedBeanCapableImportCandidate<EnableSpringConverterAdapter>
+class EnableSpringConverterAdapterRegistrar extends AnnotatedBeanCapableImportSelector<EnableSpringConverterAdapter>
 ```
 
 **Author:** Mercy
@@ -19,7 +19,7 @@ class EnableSpringConverterAdapterRegistrar extends AnnotatedBeanCapableImportCa
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.26-SNAPSHOT`
+- **Current Project Version:** `0.2.27-SNAPSHOT`
 
 ## Version Compatibility
 

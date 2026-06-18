@@ -6,7 +6,7 @@
 
 ## Overview
 
-An abstract base class for `ImportBeanDefinitionRegistrar` implementations that are driven by a specific
+An abstract base class for `BeanCapableImportCandidate` implementations that are driven by a specific
 annotation type `A`.
 
 
@@ -22,10 +22,9 @@ Subclasses must specify the annotation type `A` via generics.
     - Provides resolved annotation attributes via `ResolvablePlaceholderAnnotationAttributes`.
 
 
-### Usage Example: ImportSelector
-Suppose you want to create an import candidate for an annotation `@EnableMyFeature`:
-
+### Usage Example
 <pre>{@code
+// 1. Define your custom annotation
 
 ### Declaration
 
@@ -38,7 +37,7 @@ public abstract class AnnotatedBeanCapableImportCandidate<A extends Annotation> 
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.26-SNAPSHOT`
+- **Current Project Version:** `0.2.27-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -52,102 +51,41 @@ This component is tested and compatible with the following Java versions:
 
 ## Examples
 
-### Example 1
-
 ```java
+// 1. Define your custom annotation
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
-@Documented
+@Import(MyFeatureImportCandidate.class)
 public @interface EnableMyFeature {
     String value() default "";
 }
 
-public class MyFeatureImportCandidate extends AnnotatedBeanCapableImportCandidate<EnableMyFeature> {
+// 2. Implement the Import Candidate
+public class MyFeatureImportCandidate extends AnnotatedBeanCapableImportCandidate<EnableMyFeature> implements
+ImportBeanDefinitionRegistrar {
 
     @Override
-    protected void selectImports(AnnotationMetadata metadata,
-                                 ResolvablePlaceholderAnnotationAttributes<EnableMyFeature> attributes,
-                                 Set<String> imports) {
-        String featureName = attributes.getString("value");
-        if (StringUtils.hasText(featureName)) {
-            imports.add("com.example.MyFeatureConfig");
+    public void registerBeanDefinitions(AnnotationMetadata importingClassMetadata, BeanDefinitionRegistry registry) {
+        if (!isEnabled(importingClassMetadata)) {
+            return;
         }
+        ResolvablePlaceholderAnnotationAttributes<EnableMyFeature> attrs = getAnnotationAttributes(importingClassMetadata);
+        String featureName = attrs.getString("value");
+        // Register beans based on featureName...
     }
 }
-```
 
-### Example 2
-
-```java
+// 3. Use in Configuration
 @Configuration
-@Import(MyFeatureImportCandidate.class)
-@EnableMyFeature("test")
+@EnableMyFeature("my-feature")
 public class AppConfig {
-    // ...
-}
-```
-
-### Example 3
-
-```java
-public class MyFeatureRegistrar extends AnnotatedBeanCapableImportCandidate<EnableMyFeature> {
-
-    @Override
-    protected void registerBeanDefinitions(AnnotationMetadata metadata,
-                                           BeanDefinitionRegistry registry,
-                                           ResolvablePlaceholderAnnotationAttributes<EnableMyFeature> attributes) {
-        String featureName = attributes.getString("value");
-        if (StringUtils.hasText(featureName)) {
-            GenericBeanDefinition beanDefinition = new GenericBeanDefinition();
-            beanDefinition.setBeanClass(MyFeatureService.class);
-            beanDefinition.getPropertyValues().add("name", featureName);
-            registry.registerBeanDefinition("myFeatureService", beanDefinition);
-        }
-    }
+    // Beans will be imported if enabled
 }
 ```
 
 ### Method Examples
 
 #### `getAnnotationType`
-
-```java
-@Target(ElementType.TYPE)
-@Retention(RetentionPolicy.RUNTIME)
-@Documented
-public @interface EnableMyFeature {
-    String value() default "";
-}
-
-public class MyFeatureImportCandidate extends AnnotatedBeanCapableImportCandidate<EnableMyFeature> {
-
-    @Override
-    protected void selectImports(AnnotationMetadata metadata,
-                                 ResolvablePlaceholderAnnotationAttributes<EnableMyFeature> attributes,
-                                 Set<String> imports) {
-        String featureName = attributes.getString("value");
-        if (StringUtils.hasText(featureName)) {
-            imports.add("com.example.MyFeatureConfig");
-        }
-    }
-}
-```
-
-```java
-@Override
-protected void registerBeanDefinitions(AnnotationMetadata metadata,
-                                       BeanDefinitionRegistry registry,
-                                       BeanNameGenerator importBeanNameGenerator,
-                                       ResolvablePlaceholderAnnotationAttributes<EnableService> attributes) {
-    String prefix = attributes.getString("prefix");
-    if (StringUtils.hasText(prefix)) {
-        GenericBeanDefinition beanDefinition = new GenericBeanDefinition();
-        beanDefinition.setBeanClass(MyService.class);
-        beanDefinition.getPropertyValues().add("prefix", prefix);
-        registry.registerBeanDefinition("myService", beanDefinition);
-    }
-}
-```
 
 ```java
 @Configuration
@@ -183,9 +121,7 @@ import io.microsphere.spring.context.annotation.AnnotatedBeanCapableImportCandid
 
 | Method | Description |
 |--------|-------------|
-| `registerBeanDefinitions` |  |
-| `registerBeanDefinitions` |  |
-| `getAnnotationType` | Selects the class names to be imported based on the annotation attributes. |
+| `getAnnotationType` | Gets the annotation attributes from the given `AnnotationMetadata`, resolving any placeholders. |
 | `getEnabledPropertyName` | Checks if the import candidate is enabled based on the environment properties. |
 | `getGlobalEnabledPropertyName` | Gets the global property name that controls whether the import candidate is enabled for the specified annotation type. |
 
@@ -197,15 +133,17 @@ import io.microsphere.spring.context.annotation.AnnotatedBeanCapableImportCandid
 public Class<A> getAnnotationType()
 ```
 
-Selects the class names to be imported based on the annotation attributes.
+Gets the annotation attributes from the given `AnnotationMetadata`, resolving any placeholders.
 
 
 
-Subclasses should override this method to add specific class names to the `imports` set
-based on the resolved annotation attributes. The default implementation does nothing.
+This method retrieves the attributes of the annotation type associated with this import candidate
+from the importing class's metadata. It uses `ResolvablePlaceholderAnnotationAttributes` to
+ensure that any property placeholders (e.g., `${my.property`}) within the annotation attributes
+are resolved against the Spring `Environment`.
 
 ### Example Usage
-Suppose you have an annotation `@EnableMyFeature(value = "com.example")`:
+Suppose you have an annotation `@EnableFeature(name = "${feature.name`")} and a configuration class:
 <pre>{@code
 
 #### `getEnabledPropertyName`
@@ -253,8 +191,9 @@ the returned property name will be:
 ## See Also
 
 - `BeanCapableImportCandidate`
-- `ImportBeanDefinitionRegistrar`
 - `ResolvablePlaceholderAnnotationAttributes`
+- `AnnotatedBeanCapableImportSelector`
+- `AnnotatedBeanCapableImportBeanDefinitionRegistrar`
 
 ---
 
