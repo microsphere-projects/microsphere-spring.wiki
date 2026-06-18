@@ -6,8 +6,8 @@
 
 ## Overview
 
-An abstract base class for `ImportSelector` and `ImportBeanDefinitionRegistrar` implementations
-that are driven by a specific annotation type `A`.
+An abstract base class for `ImportBeanDefinitionRegistrar` implementations that are driven by a specific
+annotation type `A`.
 
 
 
@@ -18,7 +18,6 @@ Subclasses must specify the annotation type `A` via generics.
 ### Key Features
 
     - Automatically resolves the generic annotation type `A` at runtime.
-    - Integrates with Spring's `ImportSelector` and `ImportBeanDefinitionRegistrar` interfaces.
     - Supports enabling/disabling imports via environment properties (see `#isEnabled(Environment, String, Class)`).
     - Provides resolved annotation attributes via `ResolvablePlaceholderAnnotationAttributes`.
 
@@ -254,7 +253,6 @@ the returned property name will be:
 ## See Also
 
 - `BeanCapableImportCandidate`
-- `ImportSelector`
 - `ImportBeanDefinitionRegistrar`
 - `ResolvablePlaceholderAnnotationAttributes`
 
