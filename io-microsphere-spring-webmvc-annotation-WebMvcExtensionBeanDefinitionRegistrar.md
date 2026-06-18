@@ -66,6 +66,14 @@ import io.microsphere.spring.webmvc.annotation.WebMvcExtensionBeanDefinitionRegi
 - `EnableWebMvcExtension`
 - `EnableWebExtension`
 - `WebExtensionBeanDefinitionRegistrar`
+- `WebMvcExtensionConfiguration`
+- `ServletWebEndpointMappingResolver`
+- `HandlerMappingWebEndpointMappingResolver`
+- `InterceptingHandlerMethodProcessor`
+- `HandlerInterceptor`
+- `StoringRequestBodyArgumentAdvice`
+- `StoringResponseBodyReturnValueAdvice`
+- `ReversedProxyHandlerMapping`
 
 ---
 

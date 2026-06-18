@@ -11,7 +11,7 @@ The loader of `PropertySource` for `ResourcePropertySources`
 ### Declaration
 
 ```java
-class ResourcePropertySourcesLoader extends AnnotatedPropertySourceLoader<ResourcePropertySources> implements
+class ResourcePropertySourcesLoader extends AnnotatedPropertySourceLoader<ResourcePropertySources>
 ```
 
 **Author:** Mercy

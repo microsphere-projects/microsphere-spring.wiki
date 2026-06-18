@@ -6,19 +6,23 @@
 
 ## Overview
 
-The `Import @Import` candidate is an instance of `org.springframework.context.annotation.ImportSelector` or `ImportBeanDefinitionRegistrar`
-and not a regular Spring bean, which only invokes `BeanClassLoaderAware`, `BeanFactoryAware`,
-`EnvironmentAware`, and `ResourceLoaderAware` contracts in order if they are implemented, thus it will
-not be `AbstractAutowireCapableBeanFactory#populateBean(String, RootBeanDefinition, BeanWrapper) populated` and
-`AutowireCapableBeanFactory#initializeBean(Object, String) initialized` .
+An abstract base class for `Import @Import` candidates that supports the full Spring bean lifecycle,
+including population, initialization, and destruction.
 
 
 
-The current abstract implementation is a template class supports the Spring bean lifecycles :
-`AbstractAutowireCapableBeanFactory#populateBean(String, RootBeanDefinition, BeanWrapper) population`,
-`AutowireCapableBeanFactory#initializeBean(Object, String) initialization`, and
-`ConfigurableBeanFactory#destroyBean(String, Object) destroy`, the sub-class must implement
-the interface `ImportSelector` or `ImportBeanDefinitionRegistrar`, and can't override those methods:
+Unlike standard `ImportSelector` or `ImportBeanDefinitionRegistrar` implementations, which are
+typically instantiated and invoked without full bean lifecycle management, this class ensures that the
+candidate instance is treated as a Spring-managed bean. It achieves this by implementing key awareness
+interfaces (`BeanClassLoaderAware`, `BeanFactoryAware`, `EnvironmentAware`,
+`ApplicationContextAware`, and `ResourceLoaderAware`) and triggering self-registration
+and initialization upon setting the `ResourceLoader`.
+
+
+
+Subclasses must implement either `ImportSelector` or `ImportBeanDefinitionRegistrar` to define
+their import logic. They can then leverage injected dependencies and lifecycle callbacks provided by the
+Spring container, and can't override those methods:
 
     - `#setBeanClassLoader(ClassLoader)`
     - `#setBeanFactory(BeanFactory)`
@@ -27,16 +31,23 @@ the interface `ImportSelector` or `ImportBeanDefinitionRegistrar`, and can't ove
     - `#setApplicationContext(ApplicationContext)`
 
 
+### Key Features
+
+    - Supports dependency injection via `AbstractAutowireCapableBeanFactory#populateBean(String, RootBeanDefinition, BeanWrapper)`.
+    - Supports initialization callbacks via `AutowireCapableBeanFactory#initializeBean`.
+    - Provides access to `ConfigurableListableBeanFactory`, `ConfigurableEnvironment`,
+        `ConfigurableApplicationContext`, and `ResourceLoader`.
+    - Ensures the candidate is registered as a singleton bean in the context.
+
+
 ### Example Usage
 
-<pre>`public class MyImportRegistrar extends BeanCapableImportCandidate implements ImportBeanDefinitionRegistrar {
+<pre>{@code
+// 1. Define a custom ImportSelector extending BeanCapableImportCandidate
+public class MyImportSelector extends BeanCapableImportCandidate implements ImportSelector {
 
-    public void registerBeanDefinitions(AnnotationMetadata importingClassMetadata, BeanDefinitionRegistry registry) {
-        logger.info("Registering beans from custom registrar");
-        registry.registerBeanDefinition("myBean", new RootBeanDefinition(MyBean.class));
-    `
-}
-}</pre>
+    // You can inject dependencies here if needed, though typically done via getter methods
+    // provided by the base class after initialization.
 
 ### Declaration
 
@@ -64,12 +75,34 @@ This component is tested and compatible with the following Java versions:
 ## Examples
 
 ```java
-public class MyImportRegistrar extends BeanCapableImportCandidate implements ImportBeanDefinitionRegistrar {
+// 1. Define a custom ImportSelector extending BeanCapableImportCandidate
+public class MyImportSelector extends BeanCapableImportCandidate implements ImportSelector {
 
-    public void registerBeanDefinitions(AnnotationMetadata importingClassMetadata, BeanDefinitionRegistry registry) {
-        logger.info("Registering beans from custom registrar");
-        registry.registerBeanDefinition("myBean", new RootBeanDefinition(MyBean.class));
+    // You can inject dependencies here if needed, though typically done via getter methods
+    // provided by the base class after initialization.
+
+    @Override
+    public String[] selectImports(AnnotationMetadata importingClassMetadata) {
+        // Access the environment to resolve placeholders or make decisions
+        String profile = getEnvironment().getActiveProfiles().length > 0 ?
+            getEnvironment().getActiveProfiles()[0] : "default";
+
+        logger.info("Selecting imports for profile: {}", profile);
+
+        // Return classes to import based on logic
+        if ("prod".equals(profile)) {
+            return new String[]{ProdConfig.class.getName()};
+        } else {
+            return new String[]{DevConfig.class.getName()};
+        }
     }
+}
+
+// 2. Use the selector in a configuration class
+@Import(MyImportSelector.class)
+@Configuration
+public class AppConfig {
+    // ...
 }
 ```
 
@@ -150,6 +183,7 @@ import io.microsphere.spring.context.annotation.BeanCapableImportCandidate;
 | `getApplicationContext` | The `ConfigurableApplicationContext` instance |
 | `getEnvironment` | The `ConfigurableEnvironment` instance |
 | `getResourceLoader` | The `ResourceLoader` instance |
+| `selectImports` |  |
 | `registerBeanDefinitions` |  |
 
 ### Method Details
@@ -247,11 +281,15 @@ The `ConfigurableApplicationContext` instance
 
 ## See Also
 
-- `OverrideAnnotationAttributes`
+- `ImportSelector`
+- `ImportBeanDefinitionRegistrar`
+- `BeanClassLoaderAware`
+- `BeanFactoryAware`
+- `EnvironmentAware`
+- `ApplicationContextAware`
+- `ResourceLoaderAware`
 - `AbstractAutowireCapableBeanFactory#populateBean(String, RootBeanDefinition, BeanWrapper)`
-- `AutowireCapableBeanFactory#initializeBean(Object, String)`
-- `ConfigurableBeanFactory#destroyBean(String, Object)`
-- `org.springframework.context.support.ApplicationContextAwareProcessor`
+- `AutowireCapableBeanFactory#initializeBean`
 
 ---
 

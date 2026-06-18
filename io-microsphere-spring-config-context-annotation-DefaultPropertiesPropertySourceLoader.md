@@ -53,14 +53,6 @@ Add the following dependency to your `pom.xml`:
 import io.microsphere.spring.config.context.annotation.DefaultPropertiesPropertySourceLoader;
 ```
 
-## API Reference
-
-### Public Methods
-
-| Method | Description |
-|--------|-------------|
-| `registerBeanDefinitions` |  |
-
 ## See Also
 
 - `DefaultPropertiesPropertySource`

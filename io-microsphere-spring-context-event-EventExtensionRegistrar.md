@@ -11,7 +11,7 @@ Event Management Registrar
 ### Declaration
 
 ```java
-class EventExtensionRegistrar extends AnnotatedBeanCapableImportCandidate<EnableEventExtension> implements ImportBeanDefinitionRegistrar
+class EventExtensionRegistrar extends AnnotatedBeanCapableImportCandidate<EnableEventExtension>
 ```
 
 **Author:** Mercy
@@ -52,14 +52,6 @@ Add the following dependency to your `pom.xml`:
 ```java
 import io.microsphere.spring.context.event.EventExtensionRegistrar;
 ```
-
-## API Reference
-
-### Public Methods
-
-| Method | Description |
-|--------|-------------|
-| `registerBeanDefinitions` |  |
 
 ## See Also
 

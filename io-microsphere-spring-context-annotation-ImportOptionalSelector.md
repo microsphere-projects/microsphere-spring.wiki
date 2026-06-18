@@ -11,7 +11,7 @@ The `ImportSelector` implementation for `ImportOptional @ImportOptional`.
 ### Declaration
 
 ```java
-class ImportOptionalSelector extends AnnotatedBeanCapableImportCandidate<ImportOptional> implements ImportSelector
+class ImportOptionalSelector extends AnnotatedBeanCapableImportCandidate<ImportOptional>
 ```
 
 **Author:** Mercy
@@ -52,14 +52,6 @@ Add the following dependency to your `pom.xml`:
 ```java
 import io.microsphere.spring.context.annotation.ImportOptionalSelector;
 ```
-
-## API Reference
-
-### Public Methods
-
-| Method | Description |
-|--------|-------------|
-| `selectImports` |  |
 
 ## See Also
 

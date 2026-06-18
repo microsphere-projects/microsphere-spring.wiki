@@ -53,14 +53,6 @@ Add the following dependency to your `pom.xml`:
 import io.microsphere.spring.web.annotation.WebExtensionBeanDefinitionRegistrar;
 ```
 
-## API Reference
-
-### Public Methods
-
-| Method | Description |
-|--------|-------------|
-| `registerBeanDefinitions` |  |
-
 ## See Also
 
 - `EnableWebExtension`
