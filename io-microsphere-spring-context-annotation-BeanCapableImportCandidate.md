@@ -60,7 +60,7 @@ public abstract class BeanCapableImportCandidate implements BeanClassLoaderAware
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.27-SNAPSHOT`
+- **Current Project Version:** `0.2.28-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -180,6 +180,7 @@ import io.microsphere.spring.context.annotation.BeanCapableImportCandidate;
 | `setApplicationContext` |  |
 | `getClassLoader` | Get the `ClassLoader` instance |
 | `getBeanFactory` | The `ConfigurableListableBeanFactory` instance |
+| `getBeanDefinitionRegistry` | The `BeanDefinitionRegistry` instance |
 | `getApplicationContext` | The `ConfigurableApplicationContext` instance |
 | `getEnvironment` | The `ConfigurableEnvironment` instance |
 | `getResourceLoader` | The `ResourceLoader` instance |
@@ -203,6 +204,8 @@ protected final Logger logger = getLogger(this.getClass());
 protected ClassLoader classLoader;
 
 protected ConfigurableListableBeanFactory beanFactory;
+
+protected BeanDefinitionRegistry registry;
 
 protected ConfigurableApplicationContext applicationContext;
 

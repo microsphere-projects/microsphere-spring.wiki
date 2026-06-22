@@ -35,7 +35,7 @@ public class LoggingSmartLifecycle extends AbstractSmartLifecycle
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.27-SNAPSHOT`
+- **Current Project Version:** `0.2.28-SNAPSHOT`
 
 ## Version Compatibility
 
