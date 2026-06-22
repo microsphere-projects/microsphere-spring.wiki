@@ -19,7 +19,7 @@ class EmbeddedZookeeperServerTestExecutionListener extends AbstractTestExecution
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.29-SNAPSHOT`
+- **Current Project Version:** `0.2.30-SNAPSHOT`
 
 ## Version Compatibility
 

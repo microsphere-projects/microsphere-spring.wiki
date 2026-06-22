@@ -50,7 +50,7 @@ public class ListenableAutowireCandidateResolver implements AutowireCandidateRes
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.29-SNAPSHOT`
+- **Current Project Version:** `0.2.30-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -153,22 +153,6 @@ ListenableAutowireCandidateResolver resolver = resolverProvider.getIfAvailable()
   assertSame(actual, resolver);
 ```
 
-#### `setEnvironment`
-
-```java
-// Typically called automatically by Spring's EnvironmentAware callback.
-  // The environment can be configured with the enabling property:
-  //   microsphere.spring.listenable-autowire-candidate-resolver.enabled=true
-```
-
-#### `setBeanName`
-
-```java
-// Typically called automatically by Spring's BeanNameAware callback.
-  // The bean is registered as an infrastructure bean:
-  ListenableAutowireCandidateResolver.register(applicationContext);
-```
-
 ## Usage
 
 ### Maven Dependency
@@ -197,7 +181,7 @@ import io.microsphere.spring.beans.factory.support.ListenableAutowireCandidateRe
 
 | Method | Description |
 |--------|-------------|
-| `addListener` | The prefix of the property name of `ListenableAutowireCandidateResolver` |
+| `addListener` | Adds one or more `AutowireCandidateResolvingListener` instances to this resolver. |
 | `addListeners` | Adds an array of `AutowireCandidateResolvingListener` instances to this resolver. |
 | `addListeners` | Adds a list of `AutowireCandidateResolvingListener` instances to this resolver. |
 | `isAutowireCandidate` | {@inheritDoc} |
@@ -207,11 +191,8 @@ import io.microsphere.spring.beans.factory.support.ListenableAutowireCandidateRe
 | `getLazyResolutionProxyIfNecessary` | {@inheritDoc} |
 | `cloneIfNecessary` | {@inheritDoc} |
 | `postProcessBeanFactory` | {@inheritDoc} |
-| `setEnvironment` | {@inheritDoc} |
-| `setBeanName` | {@inheritDoc} |
+| `setBeanName` |  |
 | `wrap` | Wraps `AutowireCandidateResolver` as the `ListenableAutowireCandidateResolver` and then register to |
-| `isEnabled` | Determine whether the `ListenableAutowireCandidateResolver` is enabled or not |
-| `register` | Register the `ListenableAutowireCandidateResolver` as the infrastructure bean |
 
 ### Method Details
 
@@ -221,15 +202,13 @@ import io.microsphere.spring.beans.factory.support.ListenableAutowireCandidateRe
 public void addListener(AutowireCandidateResolvingListener one, AutowireCandidateResolvingListener... more)
 ```
 
-The prefix of the property name of `ListenableAutowireCandidateResolver`
-/
-public static final String PROPERTY_NAME_PREFIX = MICROSPHERE_SPRING_PROPERTY_NAME_PREFIX + "listenable-autowire-candidate-resolver.";
+Adds one or more `AutowireCandidateResolvingListener` instances to this resolver.
+The first listener is required; additional listeners are optional.
 
-private static final String DEFAULT_ENABLED = "false";
-
-/**
-The property name of `ListenableAutowireCandidateResolver` to be 'enabled'
-/
+### Example Usage
+<pre>`ListenableAutowireCandidateResolver resolver = resolverProvider.getIfAvailable();
+  resolver.addListener(new LoggingAutowireCandidateResolvingListener());
+`</pre>
 
 #### `addListeners`
 
@@ -343,41 +322,6 @@ with this listenable resolver during the `BeanFactoryPostProcessor` lifecycle.
   assertSame(actual, resolver);
 `</pre>
 
-#### `setEnvironment`
-
-```java
-public void setEnvironment(Environment environment)
-```
-
-{@inheritDoc}
-
-
-Stores the `Environment` for later use in determining whether this resolver is
-`#isEnabled(Environment) enabled` and for resolving configuration properties.
-
-### Example Usage
-<pre>`// Typically called automatically by Spring's EnvironmentAware callback.
-  // The environment can be configured with the enabling property:
-  //   microsphere.spring.listenable-autowire-candidate-resolver.enabled=true
-`</pre>
-
-#### `setBeanName`
-
-```java
-public void setBeanName(String name)
-```
-
-{@inheritDoc}
-
-
-Stores the bean name assigned to this resolver instance for logging and diagnostics.
-
-### Example Usage
-<pre>`// Typically called automatically by Spring's BeanNameAware callback.
-  // The bean is registered as an infrastructure bean:
-  ListenableAutowireCandidateResolver.register(applicationContext);
-`</pre>
-
 #### `wrap`
 
 ```java
@@ -386,22 +330,6 @@ public void wrap(BeanFactory beanFactory)
 
 Wraps `AutowireCandidateResolver` as the `ListenableAutowireCandidateResolver` and then register to
 the given `DefaultListableBeanFactory`
-
-#### `isEnabled`
-
-```java
-public static boolean isEnabled(Environment environment)
-```
-
-Determine whether the `ListenableAutowireCandidateResolver` is enabled or not
-
-#### `register`
-
-```java
-public static void register(ConfigurableApplicationContext applicationContext)
-```
-
-Register the `ListenableAutowireCandidateResolver` as the infrastructure bean
 
 ## See Also
 
