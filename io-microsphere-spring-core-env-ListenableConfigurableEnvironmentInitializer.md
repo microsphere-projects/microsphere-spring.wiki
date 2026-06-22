@@ -11,7 +11,7 @@ The Initializer of `ListenableConfigurableEnvironment` based on `ApplicationCont
 ### Declaration
 
 ```java
-public class ListenableConfigurableEnvironmentInitializer implements ApplicationContextInitializer<ConfigurableApplicationContext>
+public class ListenableConfigurableEnvironmentInitializer extends ConfigurableApplicationContextInitializer
 ```
 
 **Author:** Mercy
@@ -52,14 +52,6 @@ Add the following dependency to your `pom.xml`:
 ```java
 import io.microsphere.spring.core.env.ListenableConfigurableEnvironmentInitializer;
 ```
-
-## API Reference
-
-### Public Methods
-
-| Method | Description |
-|--------|-------------|
-| `initialize` |  |
 
 ## See Also
 

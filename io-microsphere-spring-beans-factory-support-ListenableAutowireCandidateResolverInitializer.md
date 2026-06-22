@@ -24,7 +24,7 @@ to enable custom autowiring logic during the application context initialization 
 ### Declaration
 
 ```java
-public class ListenableAutowireCandidateResolverInitializer implements ApplicationContextInitializer<ConfigurableApplicationContext>
+public class ListenableAutowireCandidateResolverInitializer extends ConfigurableApplicationContextInitializer
 ```
 
 **Author:** Mercy
@@ -73,14 +73,6 @@ Add the following dependency to your `pom.xml`:
 ```java
 import io.microsphere.spring.beans.factory.support.ListenableAutowireCandidateResolverInitializer;
 ```
-
-## API Reference
-
-### Public Methods
-
-| Method | Description |
-|--------|-------------|
-| `initialize` |  |
 
 ## See Also
 

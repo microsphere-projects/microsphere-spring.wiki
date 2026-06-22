@@ -59,7 +59,7 @@ import io.microsphere.spring.core.env.ListenableConfigurableEnvironment;
 
 | Method | Description |
 |--------|-------------|
-| `matchesProfiles` | The prefix of the property name of `ListenableConfigurableEnvironment` |
+| `matchesProfiles` | The `MethodHandle` of `PropertyResolver#getPropertyAsClass(String, Class)` was removed from Spring Framework 5.0 |
 | `acceptsProfiles` |  |
 | `acceptsProfiles` | {@inheritDoc} |
 | `containsProperty` |  |
@@ -88,14 +88,7 @@ import io.microsphere.spring.core.env.ListenableConfigurableEnvironment;
 public boolean matchesProfiles(String... profileExpressions)
 ```
 
-The prefix of the property name of `ListenableConfigurableEnvironment`
-/
-public static final String PROPERTY_NAME_PREFIX = MICROSPHERE_SPRING_PROPERTY_NAME_PREFIX + "listenable-environment.";
-
-private static final String DEFAULT_ENABLED = "false";
-
-/**
-The property name of `ListenableConfigurableEnvironment` to be 'enabled'
+The `MethodHandle` of `PropertyResolver#getPropertyAsClass(String, Class)` was removed from Spring Framework 5.0
 /
 
 *Since: Spring Framework 5.3.28*

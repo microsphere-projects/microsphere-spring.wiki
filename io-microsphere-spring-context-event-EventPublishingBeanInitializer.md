@@ -11,7 +11,7 @@
 ### Declaration
 
 ```java
-public class EventPublishingBeanInitializer implements ApplicationContextInitializer<ConfigurableApplicationContext>, PriorityOrdered
+public class EventPublishingBeanInitializer extends ConfigurableApplicationContextInitializer implements PriorityOrdered
 ```
 
 **Author:** Mercy
@@ -59,7 +59,6 @@ import io.microsphere.spring.context.event.EventPublishingBeanInitializer;
 
 | Method | Description |
 |--------|-------------|
-| `initialize` |  |
 | `getOrder` |  |
 
 ## See Also
