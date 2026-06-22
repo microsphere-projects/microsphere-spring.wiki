@@ -10,16 +10,40 @@ An `ApplicationContextInitializer` implementation that registers a
 `ListenableAutowireCandidateResolver` to provide extensible autowiring
 capabilities within the Spring application context.
 
+
+
+It allows developers to customize the autowire candidate resolution strategy
+based on specific requirements, such as conditional bean matching or external configuration.
+The functionality is disabled by default and can be enabled via configuration properties.
+
+### Configuration Properties
+
+    - `microsphere.spring.listenable-autowire-candidate-resolver.enabled` -
+        Whether to enable the `ListenableAutowireCandidateResolver` (default: `false`).
+
+
 ### Example Usage
-<pre>`public class MyConfig implements WebMvcConfigurer {
-    // Configuration code...
-`
-}</pre>
+
+
+**1. Configuration (application.properties):**
+<pre>
+microsphere.spring.listenable-autowire-candidate-resolver.enabled=true
+</pre>
 
 
 
-This initializer should be registered with a `org.springframework.context.ApplicationContext`
-to enable custom autowiring logic during the application context initialization phase.
+**2. Registration (Spring Boot 2.x - spring.factories):**
+<pre>`org.springframework.context.ApplicationContextInitializer=\
+io.microsphere.spring.beans.factory.support.ListenableAutowireCandidateResolverInitializer
+`</pre>
+
+
+
+**3. Programmatic Registration:**
+<pre>`SpringApplication application = new SpringApplication(MyApplication.class);
+application.addInitializers(new ListenableAutowireCandidateResolverInitializer());
+application.run(args);
+`</pre>
 
 ### Declaration
 
@@ -46,10 +70,19 @@ This component is tested and compatible with the following Java versions:
 
 ## Examples
 
+### Example 1
+
 ```java
-public class MyConfig implements WebMvcConfigurer {
-    // Configuration code...
-}
+org.springframework.context.ApplicationContextInitializer=\
+io.microsphere.spring.beans.factory.support.ListenableAutowireCandidateResolverInitializer
+```
+
+### Example 2
+
+```java
+SpringApplication application = new SpringApplication(MyApplication.class);
+application.addInitializers(new ListenableAutowireCandidateResolverInitializer());
+application.run(args);
 ```
 
 ## Usage
@@ -77,7 +110,7 @@ import io.microsphere.spring.beans.factory.support.ListenableAutowireCandidateRe
 ## See Also
 
 - `ListenableAutowireCandidateResolver`
-- `ApplicationContextInitializer`
+- `ConfigurableApplicationContextInitializer`
 
 ---
 

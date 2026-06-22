@@ -18,21 +18,10 @@ to it while notifying registered listeners about various resolution stages.
 ### Key Features
 
     - Wraps the existing `AutowireCandidateResolver` in a Spring bean factory
-    - Supports dynamic registration of resolving listeners
+    - Supports dynamic registration of resolving listeners based on Spring Beans or Spring Factories
     - Provides lifecycle integration through `BeanFactoryPostProcessor`
-    - Configurable via environment properties (e.g., enable/disable)
 
 
-### Example Usage
-<pre>`// Register as infrastructure bean
-ListenableAutowireCandidateResolver.register(applicationContext);
-
-// Add custom listener
-ListenableAutowireCandidateResolver resolver = beanFactory.getBean(ListenableAutowireCandidateResolver.class);
-resolver.addListener((descriptor, candidates) -> {
-    System.out.println("Resolved candidates for " + descriptor.getDependencyType());
-`);
-}</pre>
 
 ### Configuration
 Enable the resolver using property configuration:
@@ -63,21 +52,6 @@ This component is tested and compatible with the following Java versions:
 | Java 25 | ✅ Compatible |
 
 ## Examples
-
-### Example 1
-
-```java
-// Register as infrastructure bean
-ListenableAutowireCandidateResolver.register(applicationContext);
-
-// Add custom listener
-ListenableAutowireCandidateResolver resolver = beanFactory.getBean(ListenableAutowireCandidateResolver.class);
-resolver.addListener((descriptor, candidates) -> {
-    System.out.println("Resolved candidates for " + descriptor.getDependencyType());
-});
-```
-
-### Example 2
 
 ```java
 microsphere.spring.listenable-autowire-candidate-resolver.enabled=true
