@@ -30,7 +30,7 @@ class ConfigurationBeanBindingRegistrar extends AnnotatedBeanCapableImportBeanDe
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.28-SNAPSHOT`
+- **Current Project Version:** `0.2.29-SNAPSHOT`
 
 ## Version Compatibility
 

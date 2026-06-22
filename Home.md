@@ -4,7 +4,7 @@ Welcome to the **Microsphere Spring** wiki! This documentation is auto-generated
 
 ## Project Information
 
-- **Current Version:** `0.2.28-SNAPSHOT`
+- **Current Version:** `0.2.29-SNAPSHOT`
 - **Java Compatibility:** Java 17, Java 21, Java 25
 - **License:** Apache License 2.0
 - **Repository:** [microsphere-projects/microsphere-spring](https://github.com/microsphere-projects/microsphere-spring)
@@ -137,6 +137,7 @@ Welcome to the **Microsphere Spring** wiki! This documentation is auto-generated
 **`io.microsphere.spring.context`**
 
 - 📦 [ApplicationContextUtils](io-microsphere-spring-context-ApplicationContextUtils) - Class - Since 1.0.0
+- 📦 [ConfigurableApplicationContextInitializer](io-microsphere-spring-context-ConfigurableApplicationContextInitializer) - Class - Since 1.0.0
 
 **`io.microsphere.spring.context.annotation`**
 

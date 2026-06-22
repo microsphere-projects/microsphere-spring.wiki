@@ -41,6 +41,7 @@
 - [BeanUtils](io-microsphere-spring-beans-BeanUtils)
 - [CollectingConfigurationPropertyListener](io-microsphere-spring-config-CollectingConfigurationPropertyListener)
 - [CompositeAutowireCandidateResolvingListener](io-microsphere-spring-beans-factory-support-CompositeAutowireCandidateResolvingListener)
+- [ConfigurableApplicationContextInitializer](io-microsphere-spring-context-ConfigurableApplicationContextInitializer)
 - [ConfigurationBeanAliasGenerator](io-microsphere-spring-beans-factory-support-ConfigurationBeanAliasGenerator)
 - [ConfigurationBeanBinder](io-microsphere-spring-context-config-ConfigurationBeanBinder)
 - [ConfigurationBeanBindingPostProcessor](io-microsphere-spring-beans-factory-annotation-ConfigurationBeanBindingPostProcessor)
