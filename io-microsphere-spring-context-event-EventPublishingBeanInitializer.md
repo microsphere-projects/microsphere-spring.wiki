@@ -6,7 +6,37 @@
 
 ## Overview
 
-`ApplicationContextInitializer` for Publishing Bean Event with the highest priority
+An `ApplicationContextInitializer` that registers processors to publish Spring bean lifecycle events
+during context initialization.
+
+
+
+This initializer executes with the highest priority to guarantee that bean event publishing capabilities
+are established before other components are processed. It automatically registers an
+`EventPublishingBeanBeforeProcessor` as a `org.springframework.beans.factory.config.BeanFactoryPostProcessor`.
+
+
+
+### Configuration
+The initializer is disabled by default. Enable it via the application configuration:
+<pre>
+# application.properties
+microsphere.spring.event-publishing-bean.enabled=true
+</pre>
+
+
+
+### Example
+After enabling, you can listen to bean events by implementing a `BeanListener`:
+<pre>
+&#64;Component
+public class MyBeanListener implements BeanListener {
+    &#64;Override
+    public void onBeanBeforeInitialization(String beanName, Class&lt;?&gt; beanType) {
+        // Custom logic before bean initialization
+    }
+}
+</pre>
 
 ### Declaration
 
@@ -30,6 +60,27 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+### Example 1
+
+```java
+# application.properties
+microsphere.spring.event-publishing-bean.enabled=true
+```
+
+### Example 2
+
+```java
+&#64;Component
+public class MyBeanListener implements BeanListener {
+    &#64;Override
+    public void onBeanBeforeInitialization(String beanName, Class&lt;?&gt; beanType) {
+        // Custom logic before bean initialization
+    }
+}
+```
 
 ## Usage
 
