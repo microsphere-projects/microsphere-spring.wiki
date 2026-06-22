@@ -23,26 +23,26 @@ The functionality is disabled by default and can be enabled via configuration pr
 
 
 ### Example Usage
+#### 1. Configuration
 
 
-**1. Configuration (application.properties):**
+** application.properties (Spring Boot):**
 <pre>
 microsphere.spring.listenable-autowire-candidate-resolver.enabled=true
 </pre>
 
 
 
-**2. Registration (Spring Boot 2.x - spring.factories):**
+** spring.factories (Spring Boot):**
 <pre>`org.springframework.context.ApplicationContextInitializer=\
 io.microsphere.spring.beans.factory.support.ListenableAutowireCandidateResolverInitializer
 `</pre>
 
-
-
-**3. Programmatic Registration:**
-<pre>`SpringApplication application = new SpringApplication(MyApplication.class);
-application.addInitializers(new ListenableAutowireCandidateResolverInitializer());
-application.run(args);
+#### 2. Programmatic
+<pre>`new SpringApplicationBuilder(MyApplication.class)
+ .initializers(new ListenableAutowireCandidateResolverInitializer())
+ .properties("microsphere.spring.listenable-autowire-candidate-resolver.enabled=true")
+ .run(args);
 `</pre>
 
 ### Declaration
@@ -80,9 +80,10 @@ io.microsphere.spring.beans.factory.support.ListenableAutowireCandidateResolverI
 ### Example 2
 
 ```java
-SpringApplication application = new SpringApplication(MyApplication.class);
-application.addInitializers(new ListenableAutowireCandidateResolverInitializer());
-application.run(args);
+new SpringApplicationBuilder(MyApplication.class)
+ .initializers(new ListenableAutowireCandidateResolverInitializer())
+ .properties("microsphere.spring.listenable-autowire-candidate-resolver.enabled=true")
+ .run(args);
 ```
 
 ## Usage

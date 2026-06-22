@@ -6,7 +6,37 @@
 
 ## Overview
 
-The Initializer of `ListenableConfigurableEnvironment` based on `ApplicationContextInitializer`
+An `ApplicationContextInitializer` implementation that initializes `ConfigurableEnvironment`
+with `ListenableConfigurableEnvironment` to enable listening for environment changes.
+
+### Configuration Properties
+
+    - `microsphere.spring.listenable-environment.enabled` -
+        Whether to enable the `ListenableConfigurableEnvironment` (default: `false`).
+
+
+### Example Usage
+#### 1. Configuration
+
+
+** application.properties (Spring Boot):**
+<pre>
+microsphere.spring.listenable-environment.enabled=true
+</pre>
+
+
+
+** spring.factories (Spring Boot):**
+<pre>`org.springframework.context.ApplicationContextInitializer=\
+io.microsphere.spring.beans.factory.support.ListenableConfigurableEnvironmentInitializer
+`</pre>
+
+#### 2. Programmatic
+<pre>`new SpringApplicationBuilder(MyApplication.class)
+ .initializers(new ListenableConfigurableEnvironmentInitializer())
+ .properties("microsphere.spring.listenable-environment.enabled=true")
+ .run(args);
+`</pre>
 
 ### Declaration
 
@@ -30,6 +60,24 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+### Example 1
+
+```java
+org.springframework.context.ApplicationContextInitializer=\
+io.microsphere.spring.beans.factory.support.ListenableConfigurableEnvironmentInitializer
+```
+
+### Example 2
+
+```java
+new SpringApplicationBuilder(MyApplication.class)
+ .initializers(new ListenableConfigurableEnvironmentInitializer())
+ .properties("microsphere.spring.listenable-environment.enabled=true")
+ .run(args);
+```
 
 ## Usage
 

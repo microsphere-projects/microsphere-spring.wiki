@@ -15,28 +15,34 @@ This initializer executes with the highest priority to guarantee that bean event
 are established before other components are processed. It automatically registers an
 `EventPublishingBeanBeforeProcessor` as a `org.springframework.beans.factory.config.BeanFactoryPostProcessor`.
 
+### Configuration Properties
+
+    - `microsphere.spring.event-publishing-bean.enabled` -
+        Whether to enable the EventPublishingBean* (default: `false`).
 
 
-### Configuration
-The initializer is disabled by default. Enable it via the application configuration:
+### Example Usage
+#### 1. Configuration
+
+
+** application.properties (Spring Boot):**
 <pre>
-# application.properties
 microsphere.spring.event-publishing-bean.enabled=true
 </pre>
 
 
 
-### Example
-After enabling, you can listen to bean events by implementing a `BeanListener`:
-<pre>
-&#64;Component
-public class MyBeanListener implements BeanListener {
-    &#64;Override
-    public void onBeanBeforeInitialization(String beanName, Class&lt;?&gt; beanType) {
-        // Custom logic before bean initialization
-    }
-}
-</pre>
+** spring.factories (Spring Boot):**
+<pre>`org.springframework.context.ApplicationContextInitializer=\
+io.microsphere.spring.context.event.EventPublishingBeanInitializer
+`</pre>
+
+#### 2. Programmatic
+<pre>`new SpringApplicationBuilder(MyApplication.class)
+ .initializers(new EventPublishingBeanInitializer())
+ .properties("microsphere.spring.event-publishing-bean.enabled=true")
+ .run(args);
+`</pre>
 
 ### Declaration
 
@@ -66,20 +72,17 @@ This component is tested and compatible with the following Java versions:
 ### Example 1
 
 ```java
-# application.properties
-microsphere.spring.event-publishing-bean.enabled=true
+org.springframework.context.ApplicationContextInitializer=\
+io.microsphere.spring.context.event.EventPublishingBeanInitializer
 ```
 
 ### Example 2
 
 ```java
-&#64;Component
-public class MyBeanListener implements BeanListener {
-    &#64;Override
-    public void onBeanBeforeInitialization(String beanName, Class&lt;?&gt; beanType) {
-        // Custom logic before bean initialization
-    }
-}
+new SpringApplicationBuilder(MyApplication.class)
+ .initializers(new EventPublishingBeanInitializer())
+ .properties("microsphere.spring.event-publishing-bean.enabled=true")
+ .run(args);
 ```
 
 ## Usage
