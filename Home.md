@@ -4,7 +4,7 @@ Welcome to the **Microsphere Spring** wiki! This documentation is auto-generated
 
 ## Project Information
 
-- **Current Version:** `0.2.31-SNAPSHOT`
+- **Current Version:** `0.2.32-SNAPSHOT`
 - **Java Compatibility:** Java 17, Java 21, Java 25
 - **License:** Apache License 2.0
 - **Repository:** [microsphere-projects/microsphere-spring](https://github.com/microsphere-projects/microsphere-spring)
