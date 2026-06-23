@@ -6,8 +6,13 @@
 
 ## Overview
 
-Abstract class of `ApplicationContextInitializer`  for `ConfigurableApplicationContext`, which can be
-enabled or disabled by configuration properties.
+An abstract base class for `ApplicationContextInitializer` implementations targeting `ConfigurableApplicationContext`.
+It provides built-in support for enabling or disabling the initializer via configuration properties,
+as well as automatic self-registration into the Spring context.
+
+### Example Usage
+<pre>{@code
+public class MyCustomInitializer extends ConfigurableApplicationContextInitializer {
 
 ### Declaration
 
@@ -31,6 +36,18 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+public class MyCustomInitializer extends ConfigurableApplicationContextInitializer {
+
+    @Override
+    protected void initialize(ConfigurableApplicationContext context, ConfigurableEnvironment environment) {
+        // Perform custom initialization logic here
+    }
+}
+```
 
 ## Usage
 
