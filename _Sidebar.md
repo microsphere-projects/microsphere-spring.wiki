@@ -301,7 +301,6 @@
 - [StoringRequestBodyArgumentInterceptor](io-microsphere-spring-webflux-method-StoringRequestBodyArgumentInterceptor)
 - [StoringResponseBodyReturnValueInterceptor](io-microsphere-spring-webflux-method-StoringResponseBodyReturnValueInterceptor)
 - [WebFluxExtensionBeanDefinitionRegistrar](io-microsphere-spring-webflux-annotation-WebFluxExtensionBeanDefinitionRegistrar)
-- [WebFluxExtensionInitializer](io-microsphere-spring-webflux-annotation-WebFluxExtensionInitializer)
 - [WebServerScope](io-microsphere-spring-web-util-WebServerScope)
 - [WebServerUtils](io-microsphere-spring-web-util-WebServerUtils)
 
