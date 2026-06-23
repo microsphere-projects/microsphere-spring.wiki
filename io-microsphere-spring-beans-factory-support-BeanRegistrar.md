@@ -393,6 +393,46 @@ AnotherBean anotherBean = new AnotherBean();
 BeanRegistrar.registerBean(registry, "anotherBean", anotherBean, false);
 ```
 
+#### `registerInfrastructureBean`
+
+```java
+List<Class<?>> beanClasses = Arrays.asList(MyService.class, MyRepository.class);
+Map<Class<?>, String> registeredBeans = registerGenericBeans(registry, beanClasses);
+registeredBeans.forEach((clazz, name) -> {
+    logger.info("Registered bean: {} of type: {}", name, clazz.getName());
+});
+```
+
+```java
+Map<Class<?>, String> registeredBeans = registerGenericBeans(registry, MyService.class, MyRepository.class);
+registeredBeans.forEach((clazz, name) -> {
+    logger.info("Registered bean: {} of type: {}", name, clazz.getName());
+});
+```
+
+```java
+Entry<String, Boolean> result = registerGenericBean(registry, MyService.class);
+String beanName = result.getKey(); // "myService"
+boolean registered = result.getValue();
+if (registered) {
+    logger.info("Bean registered with name: {}", beanName);
+} else {
+    logger.warn("Bean with name '{}' was already registered.", beanName);
+}
+```
+
+```java
+BeanNameGenerator customGenerator = new CustomBeanNameGenerator();
+Entry<String, Boolean> result = registerGenericBean(registry, MyService.class, customGenerator);
+String beanName = result.getKey();
+boolean registered = result.getValue();
+if (registered) {
+    logger.info("Bean registered with name: {}", beanName);
+} else {
+    logger.warn("Bean with name '{}' was already registered.", beanName);
+}
+```
+
 ## Usage
 
 ### Maven Dependency
@@ -440,6 +480,7 @@ import io.microsphere.spring.beans.factory.support.BeanRegistrar;
 | `registerFactoryBean` | Registers a `org.springframework.beans.factory.FactoryBean` with the specified name into the given registry. |
 | `registerBean` | Registers a bean instance with the specified name into the given registry. |
 | `registerBean` | Registers a bean instance with the specified name and primary status into the given registry. |
+| `registerInfrastructureBean` | Registers generic bean definitions for the specified collection of bean classes into the given registry. |
 
 ### Method Details
 
@@ -983,6 +1024,29 @@ registered via a FactoryBean:
 <pre>`AnotherBean anotherBean = new AnotherBean();
 BeanRegistrar.registerBean(registry, "anotherBean", anotherBean, false);
 `</pre>
+
+#### `registerInfrastructureBean`
+
+```java
+public static boolean registerInfrastructureBean(BeanFactory beanFactory, Class<?> beanType)
+```
+
+Registers generic bean definitions for the specified collection of bean classes into the given registry.
+
+
+
+This method iterates through the provided collection of bean classes, creates a generic bean definition for each,
+generates a unique bean name, and attempts to register it in the registry. It returns an unmodifiable map
+containing the successfully registered bean classes mapped to their assigned bean names.
+
+
+### Example Usage
+<pre>`List> beanClasses = Arrays.asList(MyService.class, MyRepository.class);
+Map, String> registeredBeans = registerGenericBeans(registry, beanClasses);
+registeredBeans.forEach((clazz, name) -> {
+    logger.info("Registered bean: {` of type: {}", name, clazz.getName());
+});
+}</pre>
 
 ---
 
