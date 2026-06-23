@@ -75,6 +75,7 @@
 - [EnableSpringConverterAdapter](io-microsphere-spring-core-convert-annotation-EnableSpringConverterAdapter)
 - [EnableSpringConverterAdapterRegistrar](io-microsphere-spring-core-convert-annotation-EnableSpringConverterAdapterRegistrar)
 - [EnableTTLCaching](io-microsphere-spring-cache-annotation-EnableTTLCaching)
+- [EnvironmentEnabled](io-microsphere-spring-config-env-EnvironmentEnabled)
 - [EnvironmentListener](io-microsphere-spring-core-env-EnvironmentListener)
 - [EnvironmentUtils](io-microsphere-spring-core-env-EnvironmentUtils)
 - [EventExtensionAttributes](io-microsphere-spring-context-event-EventExtensionAttributes)

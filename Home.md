@@ -108,6 +108,7 @@ Welcome to the **Microsphere Spring** wiki! This documentation is auto-generated
 
 **`io.microsphere.spring.config.env`**
 
+- 🔌 [EnvironmentEnabled](io-microsphere-spring-config-env-EnvironmentEnabled) - Interface - Since 1.0.0
 - 📦 [ImmutableMapPropertySource](io-microsphere-spring-config-env-ImmutableMapPropertySource) - Class - Since 1.0.0
 
 **`io.microsphere.spring.config.env.annotation`**
