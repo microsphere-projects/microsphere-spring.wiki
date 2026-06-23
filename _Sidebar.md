@@ -20,6 +20,7 @@
 - [ApplicationListenerInterceptor](io-microsphere-spring-context-event-ApplicationListenerInterceptor)
 - [ApplicationListenerInterceptorChain](io-microsphere-spring-context-event-ApplicationListenerInterceptorChain)
 - [AutoRegistrationBean](io-microsphere-spring-context-config-AutoRegistrationBean)
+- [AutoRegistrationBeanInitializer](io-microsphere-spring-context-annotation-AutoRegistrationBeanInitializer)
 - [AutoRegistrationBeanRegistrar](io-microsphere-spring-context-annotation-AutoRegistrationBeanRegistrar)
 - [AutowireCandidateResolvingListener](io-microsphere-spring-beans-factory-support-AutowireCandidateResolvingListener)
 - [AutowiredInjectionPointDependencyResolver](io-microsphere-spring-beans-factory-annotation-AutowiredInjectionPointDependencyResolver)

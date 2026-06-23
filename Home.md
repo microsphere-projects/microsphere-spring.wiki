@@ -4,7 +4,7 @@ Welcome to the **Microsphere Spring** wiki! This documentation is auto-generated
 
 ## Project Information
 
-- **Current Version:** `0.2.30-SNAPSHOT`
+- **Current Version:** `0.2.31-SNAPSHOT`
 - **Java Compatibility:** Java 17, Java 21, Java 25
 - **License:** Apache License 2.0
 - **Repository:** [microsphere-projects/microsphere-spring](https://github.com/microsphere-projects/microsphere-spring)
@@ -145,6 +145,7 @@ Welcome to the **Microsphere Spring** wiki! This documentation is auto-generated
 - 📦 [AnnotatedBeanCapableImportCandidate](io-microsphere-spring-context-annotation-AnnotatedBeanCapableImportCandidate) - Class - Since 1.0.0
 - 📦 [AnnotatedBeanCapableImportSelector](io-microsphere-spring-context-annotation-AnnotatedBeanCapableImportSelector) - Class - Since 1.0.0
 - 📦 [AnnotatedBeanDefinitionRegistryUtils](io-microsphere-spring-context-annotation-AnnotatedBeanDefinitionRegistryUtils) - Class - Since 1.0.0
+- 📦 [AutoRegistrationBeanInitializer](io-microsphere-spring-context-annotation-AutoRegistrationBeanInitializer) - Class - Since 1.0.0
 - 📦 [AutoRegistrationBeanRegistrar](io-microsphere-spring-context-annotation-AutoRegistrationBeanRegistrar) - Class - Since 1.0.0
 - 📦 [BeanCapableImportCandidate](io-microsphere-spring-context-annotation-BeanCapableImportCandidate) - Class - Since 1.0.0
 - 📦 [ConfigurationPropertyOverrideAnnotationAttributesStrategy](io-microsphere-spring-context-annotation-ConfigurationPropertyOverrideAnnotationAttributesStrategy) - Class - Since 1.0.0

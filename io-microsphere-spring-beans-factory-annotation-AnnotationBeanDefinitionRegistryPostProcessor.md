@@ -46,7 +46,7 @@ public abstract class AnnotationBeanDefinitionRegistryPostProcessor implements B
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.30-SNAPSHOT`
+- **Current Project Version:** `0.2.31-SNAPSHOT`
 
 ## Version Compatibility
 
