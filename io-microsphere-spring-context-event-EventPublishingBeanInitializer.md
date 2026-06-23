@@ -114,6 +114,8 @@ import io.microsphere.spring.context.event.EventPublishingBeanInitializer;
 | Method | Description |
 |--------|-------------|
 | `getOrder` |  |
+| `getEnabledPropertyName` |  |
+| `getDefaultEnabled` |  |
 
 ## See Also
 

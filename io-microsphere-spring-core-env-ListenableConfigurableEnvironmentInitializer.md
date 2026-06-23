@@ -101,6 +101,15 @@ Add the following dependency to your `pom.xml`:
 import io.microsphere.spring.core.env.ListenableConfigurableEnvironmentInitializer;
 ```
 
+## API Reference
+
+### Public Methods
+
+| Method | Description |
+|--------|-------------|
+| `getEnabledPropertyName` |  |
+| `getDefaultEnabled` |  |
+
 ## See Also
 
 - `ListenableConfigurableEnvironment`

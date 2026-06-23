@@ -53,6 +53,15 @@ Add the following dependency to your `pom.xml`:
 import io.microsphere.spring.context.annotation.AutoRegistrationBeanInitializer;
 ```
 
+## API Reference
+
+### Public Methods
+
+| Method | Description |
+|--------|-------------|
+| `getEnabledPropertyName` |  |
+| `getDefaultEnabled` |  |
+
 ## See Also
 
 - `EnableAutoRegistrationBean`

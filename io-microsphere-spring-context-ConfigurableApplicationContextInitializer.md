@@ -17,7 +17,7 @@ public class MyCustomInitializer extends ConfigurableApplicationContextInitializ
 ### Declaration
 
 ```java
-public abstract class ConfigurableApplicationContextInitializer implements ApplicationContextInitializer<ConfigurableApplicationContext>
+public abstract class ConfigurableApplicationContextInitializer implements
 ```
 
 **Author:** Mercy
@@ -78,6 +78,18 @@ import io.microsphere.spring.context.ConfigurableApplicationContextInitializer;
 | Method | Description |
 |--------|-------------|
 | `initialize` |  |
+| `getEnabledPropertyName` | Initialize the `ConfigurableApplicationContext`. |
+| `getDefaultEnabled` | Get the default value of enabled |
+
+### Method Details
+
+#### `getEnabledPropertyName`
+
+```java
+public String getEnabledPropertyName()
+```
+
+Initialize the `ConfigurableApplicationContext`.
 
 ## See Also
 

@@ -108,6 +108,15 @@ Add the following dependency to your `pom.xml`:
 import io.microsphere.spring.beans.factory.support.ListenableAutowireCandidateResolverInitializer;
 ```
 
+## API Reference
+
+### Public Methods
+
+| Method | Description |
+|--------|-------------|
+| `getEnabledPropertyName` |  |
+| `getDefaultEnabled` |  |
+
 ## See Also
 
 - `ListenableAutowireCandidateResolver`
