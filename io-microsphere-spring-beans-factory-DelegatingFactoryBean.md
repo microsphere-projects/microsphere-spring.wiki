@@ -26,7 +26,7 @@ while still benefiting from Spring's lifecycle callbacks (e.g., `InitializingBea
       `BeanNameAware`, delegating calls to the target object if applicable.
 
 
-### Usage Example:
+### Example Usage
 
 <pre>{@code
 MyService myService = new MyServiceImpl();
@@ -45,7 +45,7 @@ public class DelegatingFactoryBean implements FactoryBean<Object>, InitializingB
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.32-SNAPSHOT`
+- **Current Project Version:** `0.2.34-SNAPSHOT`
 
 ## Version Compatibility
 

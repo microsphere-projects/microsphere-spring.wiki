@@ -22,7 +22,7 @@ Subclasses must specify the annotation type `A` via generics.
     - Provides resolved annotation attributes via `ResolvablePlaceholderAnnotationAttributes`.
 
 
-### Usage Example
+### Example Usage
 <pre>{@code
 // 1. Define your custom annotation
 
@@ -37,7 +37,7 @@ public abstract class AnnotatedBeanCapableImportCandidate<A extends Annotation> 
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.32-SNAPSHOT`
+- **Current Project Version:** `0.2.34-SNAPSHOT`
 
 ## Version Compatibility
 

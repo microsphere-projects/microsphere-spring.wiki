@@ -15,7 +15,7 @@ This class extends `AnnotatedBeanCapableImportCandidate` to provide common funct
 for handling annotated bean capabilities and implements `ImportSelector` to integrate
 with Spring's import mechanism.
 
-### Usage Example
+### Example Usage
 Suppose you want to create an import selector for an annotation `@EnableMyFeature`:
 
 <pre>{@code
@@ -31,7 +31,7 @@ public abstract class AnnotatedBeanCapableImportSelector<A extends Annotation> e
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.32-SNAPSHOT`
+- **Current Project Version:** `0.2.34-SNAPSHOT`
 
 ## Version Compatibility
 

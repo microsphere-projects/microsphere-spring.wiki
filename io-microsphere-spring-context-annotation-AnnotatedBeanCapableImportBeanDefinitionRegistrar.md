@@ -14,7 +14,7 @@ annotation type `A`.
 This class extends `AnnotatedBeanCapableImportCandidate` to provide annotation-driven import capabilities
 and implements `ImportBeanDefinitionRegistrar` to handle bean definition registration.
 
-### Usage Example
+### Example Usage
 <pre>{@code
 public class MyFeatureRegistrar extends AnnotatedBeanCapableImportBeanDefinitionRegistrar {
 
@@ -29,7 +29,7 @@ public abstract class AnnotatedBeanCapableImportBeanDefinitionRegistrar<A extend
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.32-SNAPSHOT`
+- **Current Project Version:** `0.2.34-SNAPSHOT`
 
 ## Version Compatibility
 
