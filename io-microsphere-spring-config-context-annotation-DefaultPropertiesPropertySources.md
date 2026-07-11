@@ -14,7 +14,7 @@ This annotation is used to declare multiple `DefaultPropertiesPropertySource` on
 allowing the configuration of multiple property sources with default properties in a Spring application context.
 
 
-### Examples Usage
+### Example Usage
 #### Basic Usage
 <pre>{@code
 
@@ -29,7 +29,7 @@ public @interface DefaultPropertiesPropertySources
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.34-SNAPSHOT`
+- **Current Project Version:** `0.2.36-SNAPSHOT`
 
 ## Version Compatibility
 

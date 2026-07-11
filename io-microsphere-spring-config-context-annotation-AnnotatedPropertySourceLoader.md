@@ -32,7 +32,7 @@ public abstract class AnnotatedPropertySourceLoader<A extends Annotation> extend
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.34-SNAPSHOT`
+- **Current Project Version:** `0.2.36-SNAPSHOT`
 
 ## Version Compatibility
 

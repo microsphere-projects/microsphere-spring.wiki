@@ -14,7 +14,7 @@ This annotation is used to apply multiple `ResourcePropertySource` configuration
 to a single class. It supports the same attributes as the individual annotations and
 serves as a way to group them logically.
 
-### Examples Usage
+### Example Usage
 #### Basic Usage
 <pre>{@code
 
@@ -29,7 +29,7 @@ public @interface ResourcePropertySources
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.34-SNAPSHOT`
+- **Current Project Version:** `0.2.36-SNAPSHOT`
 
 ## Version Compatibility
 
