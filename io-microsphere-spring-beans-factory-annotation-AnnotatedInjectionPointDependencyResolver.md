@@ -19,7 +19,7 @@ public abstract class AnnotatedInjectionPointDependencyResolver<A extends Annota
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.37-SNAPSHOT`
+- **Current Project Version:** `0.2.39-SNAPSHOT`
 
 ## Version Compatibility
 

@@ -59,7 +59,7 @@ public class WebEndpointMapping<E>
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.37-SNAPSHOT`
+- **Current Project Version:** `0.2.39-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -384,6 +384,11 @@ public static final String ID_HEADER_NAME = "microsphere_wem_id";
 The source is unknown
 /
 public static final Object UNKNOWN_SOURCE = new Object();
+
+/**
+The set of all HTTP methods: GET, HEAD, POST, PUT, PATCH, DELETE, OPTIONS, TRACE
+/
+public static final Set ALL_METHODS = ofSet(toStrings(values(), HttpMethod::name));
 
 #### `pattern`
 
