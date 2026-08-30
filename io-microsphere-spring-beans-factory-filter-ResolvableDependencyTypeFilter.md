@@ -119,7 +119,7 @@ import io.microsphere.spring.beans.factory.filter.ResolvableDependencyTypeFilter
 #### `get`
 
 ```java
-public static ResolvableDependencyTypeFilter get(BeanFactory beanFactory)
+public static ResolvableDependencyTypeFilter get(@Nullable BeanFactory beanFactory)
 ```
 
 Constructs a new `ResolvableDependencyTypeFilter` from a `ConfigurableListableBeanFactory`.
