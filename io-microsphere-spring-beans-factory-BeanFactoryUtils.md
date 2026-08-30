@@ -497,7 +497,7 @@ if (BeanFactoryUtils.isBeanDefinitionRegistry(beanFactory)) {
 #### `asBeanDefinitionRegistry`
 
 ```java
-public static BeanDefinitionRegistry asBeanDefinitionRegistry(Object beanFactory)
+public static BeanDefinitionRegistry asBeanDefinitionRegistry(@Nullable Object beanFactory)
 ```
 
 Converts the given `Object` into an instance of `BeanDefinitionRegistry`.
@@ -524,7 +524,7 @@ if (BeanFactoryUtils.isBeanDefinitionRegistry(beanFactory)) {
 #### `asListableBeanFactory`
 
 ```java
-public static ListableBeanFactory asListableBeanFactory(Object beanFactory)
+public static ListableBeanFactory asListableBeanFactory(@Nullable Object beanFactory)
 ```
 
 Converts the given `Object` into an instance of `ListableBeanFactory`.
@@ -554,7 +554,7 @@ if (BeanFactoryUtils.isListableBeanFactory(beanFactory)) {
 #### `asHierarchicalBeanFactory`
 
 ```java
-public static HierarchicalBeanFactory asHierarchicalBeanFactory(Object beanFactory)
+public static HierarchicalBeanFactory asHierarchicalBeanFactory(@Nullable Object beanFactory)
 ```
 
 Converts the given `Object` into an instance of `HierarchicalBeanFactory`.
@@ -583,7 +583,7 @@ if (BeanFactoryUtils.isHierarchicalBeanFactory(beanFactory)) {
 #### `asConfigurableBeanFactory`
 
 ```java
-public static ConfigurableBeanFactory asConfigurableBeanFactory(Object beanFactory)
+public static ConfigurableBeanFactory asConfigurableBeanFactory(@Nullable Object beanFactory)
 ```
 
 Converts the given `Object` into an instance of `ConfigurableBeanFactory`.
@@ -611,7 +611,7 @@ if (BeanFactoryUtils.isConfigurableBeanFactory(beanFactory)) {
 #### `asAutowireCapableBeanFactory`
 
 ```java
-public static AutowireCapableBeanFactory asAutowireCapableBeanFactory(Object beanFactory)
+public static AutowireCapableBeanFactory asAutowireCapableBeanFactory(@Nullable Object beanFactory)
 ```
 
 Converts the given `Object` into an instance of `AutowireCapableBeanFactory`.
@@ -640,7 +640,7 @@ if (BeanFactoryUtils.isAutowireCapableBeanFactory(beanFactory)) {
 #### `asConfigurableListableBeanFactory`
 
 ```java
-public static ConfigurableListableBeanFactory asConfigurableListableBeanFactory(Object beanFactory)
+public static ConfigurableListableBeanFactory asConfigurableListableBeanFactory(@Nullable Object beanFactory)
 ```
 
 Converts the given `Object` into an instance of `ConfigurableListableBeanFactory`.
@@ -669,7 +669,7 @@ if (BeanFactoryUtils.isConfigurableListableBeanFactory(beanFactory)) {
 #### `asDefaultListableBeanFactory`
 
 ```java
-public static DefaultListableBeanFactory asDefaultListableBeanFactory(Object beanFactory)
+public static DefaultListableBeanFactory asDefaultListableBeanFactory(@Nullable Object beanFactory)
 ```
 
 Converts the given `Object` into an instance of `DefaultListableBeanFactory`.
