@@ -73,12 +73,12 @@ import io.microsphere.spring.web.util.RequestAttributesUtils;
 | `getHandlerMethodArguments` | Gets the `HandlerMethod` method parameter from the `RequestContextHolder#getRequestAttributes()` |
 | `getHandlerMethodArguments` | Gets the `HandlerMethod` method parameter from the `RequestContextHolder#getRequestAttributes()` |
 | `getHandlerMethodArguments` | Gets the `HandlerMethod` method parameter |
+| `setHandlerMethodArgument` | Set the `HandlerMethod` method parameter to the `RequestContextHolder#getRequestAttributes()` |
 | `setHandlerMethodReturnValue` | Set the `HandlerMethod` method return value to the `RequestContextHolder#getRequestAttributes()` |
 | `setHandlerMethodReturnValue` | Set the `HandlerMethod` method return value to the `RequestAttributes` |
 | `getHandlerMethodReturnValue` | Gets the value returned by the `HandlerMethod` method from the `RequestContextHolder#getRequestAttributes()` |
 | `getHandlerMethodReturnValue` | Gets the value returned by the `HandlerMethod` method |
 | `getHandlerMethodReturnValue` | Gets the value returned by the `HandlerMethod` method from the `RequestContextHolder#getRequestAttributes()` |
-| `getHandlerMethodReturnValue` | Gets the value returned by the `HandlerMethod` method |
 
 ### Method Details
 
@@ -194,6 +194,14 @@ public static Object[] getHandlerMethodArguments(Method method)
 
 Gets the `HandlerMethod` method parameter from the `RequestContextHolder#getRequestAttributes()`
 
+#### `setHandlerMethodArgument`
+
+```java
+public static Object[] setHandlerMethodArgument(NativeWebRequest webRequest, MethodParameter parameter, @Nullable Object argument)
+```
+
+Set the `HandlerMethod` method parameter to the `RequestContextHolder#getRequestAttributes()`
+
 #### `setHandlerMethodReturnValue`
 
 ```java
@@ -233,14 +241,6 @@ public static <T> T getHandlerMethodReturnValue(Method method)
 ```
 
 Gets the value returned by the `HandlerMethod` method from the `RequestContextHolder#getRequestAttributes()`
-
-#### `getHandlerMethodReturnValue`
-
-```java
-public static <T> T getHandlerMethodReturnValue(RequestAttributes requestAttributes, Method method)
-```
-
-Gets the value returned by the `HandlerMethod` method
 
 ## See Also
 
