@@ -596,7 +596,7 @@ if (registered) {
 
 ```java
 public static boolean registerBeanDefinition(BeanDefinitionRegistry registry, @Nullable String beanName,
-                                                 Class<?> beanType, Object... constructorArguments)
+                                                 Class<?> beanType, @Nullable Object... constructorArguments)
 ```
 
 Register a `BeanDefinition` for the specified bean type with constructor arguments.
@@ -901,7 +901,7 @@ registerSingleton(registry, "myService", myService);
 #### `hasAlias`
 
 ```java
-public static boolean hasAlias(AliasRegistry registry, String beanName, String alias)
+public static boolean hasAlias(AliasRegistry registry, @Nullable String beanName, @Nullable String alias)
 ```
 
 Checks whether the specified alias is associated with the given bean name in the registry.
@@ -923,7 +923,7 @@ if (hasAlias) {
 #### `registerFactoryBean`
 
 ```java
-public static void registerFactoryBean(BeanDefinitionRegistry registry, String beanName, Object bean)
+public static void registerFactoryBean(BeanDefinitionRegistry registry, @Nullable String beanName, Object bean)
 ```
 
 Registers beans into the Spring `BeanFactory` by loading their implementation class names from
@@ -948,7 +948,8 @@ registeredBeans.forEach((clazz, name) -> {
 #### `registerFactoryBean`
 
 ```java
-public static void registerFactoryBean(BeanDefinitionRegistry registry, String beanName, Object bean, boolean primary)
+public static void registerFactoryBean(BeanDefinitionRegistry registry, @Nullable String beanName, Object bean,
+                                           boolean primary)
 ```
 
 Registers a `org.springframework.beans.factory.FactoryBean` with the specified name into the given registry.
@@ -974,7 +975,7 @@ If you want this FactoryBean to be marked as the primary bean in case of multipl
 #### `registerBean`
 
 ```java
-public static void registerBean(BeanDefinitionRegistry registry, String beanName, Object bean)
+public static void registerBean(BeanDefinitionRegistry registry, @Nullable String beanName, Object bean)
 ```
 
 Registers a bean instance with the specified name into the given registry.
@@ -994,7 +995,7 @@ BeanRegistrar.registerBean(registry, "myService", myService);
 #### `registerBean`
 
 ```java
-public static void registerBean(BeanDefinitionRegistry registry, String beanName, Object bean, boolean primary)
+public static void registerBean(BeanDefinitionRegistry registry, @Nullable String beanName, Object bean, boolean primary)
 ```
 
 Registers a bean instance with the specified name and primary status into the given registry.
