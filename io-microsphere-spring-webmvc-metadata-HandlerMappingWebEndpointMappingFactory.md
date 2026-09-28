@@ -19,7 +19,7 @@ public abstract class HandlerMappingWebEndpointMappingFactory<H, M> extends Abst
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.39-SNAPSHOT`
+- **Current Project Version:** `0.2.40-SNAPSHOT`
 
 ## Version Compatibility
 

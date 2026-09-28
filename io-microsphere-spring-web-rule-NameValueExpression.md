@@ -20,7 +20,7 @@ public interface NameValueExpression<T>
 ## Version Information
 
 - **Introduced in:** `Spring Framework 3.1`
-- **Current Project Version:** `0.2.39-SNAPSHOT`
+- **Current Project Version:** `0.2.40-SNAPSHOT`
 
 ## Version Compatibility
 
