@@ -267,7 +267,7 @@
 - [WebRequestMethodsRule](io-microsphere-spring-web-rule-WebRequestMethodsRule)
 - [WebRequestParamExpression](io-microsphere-spring-web-rule-WebRequestParamExpression)
 - [WebRequestParamsRule](io-microsphere-spring-web-rule-WebRequestParamsRule)
-- [WebRequestPattensRule](io-microsphere-spring-web-rule-WebRequestPattensRule)
+- [WebRequestPatternsRule](io-microsphere-spring-web-rule-WebRequestPatternsRule)
 - [WebRequestProducesRule](io-microsphere-spring-web-rule-WebRequestProducesRule)
 - [WebRequestRule](io-microsphere-spring-web-rule-WebRequestRule)
 - [WebRequestUtils](io-microsphere-spring-web-util-WebRequestUtils)

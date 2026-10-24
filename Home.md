@@ -437,7 +437,7 @@ Welcome to the **Microsphere Spring** wiki! This documentation is auto-generated
 - 📦 [WebRequestMethodsRule](io-microsphere-spring-web-rule-WebRequestMethodsRule) - Class - Since 1.0.0
 - 📦 [WebRequestParamExpression](io-microsphere-spring-web-rule-WebRequestParamExpression) - Class - Since 1.0.0
 - 📦 [WebRequestParamsRule](io-microsphere-spring-web-rule-WebRequestParamsRule) - Class - Since 1.0.0
-- 📦 [WebRequestPattensRule](io-microsphere-spring-web-rule-WebRequestPattensRule) - Class - Since 1.0.0
+- 📦 [WebRequestPatternsRule](io-microsphere-spring-web-rule-WebRequestPatternsRule) - Class - Since 1.0.0
 - 📦 [WebRequestProducesRule](io-microsphere-spring-web-rule-WebRequestProducesRule) - Class - Since 1.0.0
 - 🔌 [WebRequestRule](io-microsphere-spring-web-rule-WebRequestRule) - Interface - Since 1.0.0
 
