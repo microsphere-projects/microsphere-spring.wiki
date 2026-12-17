@@ -15,8 +15,8 @@ against a set of URL path patterns.
 
 
 
-In contrast to `PathPatternsRequestCondition` which uses parsed
-`PathPattern`s, this condition does String pattern matching via
+In contrast to `org.springframework.web.servlet.mvc.condition.PathPatternsRequestCondition PathPatternsRequestCondition`
+which uses parsed `PathPattern`s, this condition does String pattern matching via
 `org.springframework.util.AntPathMatcher AntPathMatcher`.
 
 ### Declaration

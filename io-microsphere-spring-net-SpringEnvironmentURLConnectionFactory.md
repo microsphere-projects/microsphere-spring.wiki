@@ -12,7 +12,7 @@ Spring `Environment` `SubProtocolURLConnectionFactory`
 
 The URL pattern : "spring:env:{type}://...",
 
-    - {type} : the source type(optional), `#PROPERTY_SOURCES_TYPE "property-sources"`(as default when type is absent)
+    - {type} : the source type(required), one of `#PROPERTY_SOURCES_TYPE "property-sources"`
     or `#PROFILES_TYPE "profiles"`
 
 ### Declaration
